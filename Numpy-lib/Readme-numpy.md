@@ -1,4 +1,4 @@
-# PPM numpy-lib mini
+# PRM numpy-lib mini
 
 This provides a tiny NumPy-backed extension with both a C/Cython path and a pure-Python fallback.
 

@@ -1,11 +1,11 @@
-# ppm Command‑Line Interface (CLI)
+# prm Command‑Line Interface (CLI)
 
-The **ppm CLI** is a multi‑language front‑end for the *Persistent Package Manager*.
-It wraps the underlying `ppm_core` resolver / fetcher and exposes a single
+The **prm CLI** is a multi‑language front‑end for the *Persistent Package Manager*.
+It wraps the underlying `prm_core` resolver / fetcher and exposes a single
 ergonomic command:
 
 ```bash
-ppm import <package>[==version] [options]
+prm import <package>[==version] [options]
 ```
 
 Four drop‑in runners keep behaviour identical across ecosystems:
@@ -20,12 +20,12 @@ Four drop‑in runners keep behaviour identical across ecosystems:
 ---
 
 ## ✨  Key Features
-* **One‑liner install**: `ppm import numpy==2.0.0`  
+* **One‑liner install**: `prm import numpy==2.0.0`  
 * **Auto‑scan** dependencies in a script:**  
-  `ppm import --from app.py`
+  `prm import --from app.py`
 * **GPU parallel hashing** for thousands of wheels in seconds.
 * **Thread‑safe** cache (mutex protected, multi‑process safe).
-* Config via **TOML** at `~/.config/ppm/ppm.toml`.
+* Config via **TOML** at `~/.config/prm/prm.toml`.
 * **Rich output**: `--verbose`, `--dry-run`, `--json`.
 
 ---
@@ -41,8 +41,8 @@ Four drop‑in runners keep behaviour identical across ecosystems:
 Clone the repo and install system‑wide:
 
 ```bash
-git clone https://github.com/drQedwards/PPM.git
-cd PPM
+git clone https://github.com/drQedwards/PRM.git
+cd PRM
 
 # Core + CPU CLI
 make -C src cpu
@@ -51,15 +51,15 @@ make -C src cpu
 make -C src gpu       # requires nvcc
 
 # Python shim & Cython wheel
-pip install .         # builds and installs `ppm` Python package
+pip install .         # builds and installs `prm` Python package
 ```
 
 Produced binaries land in `bin/`:
 
 ```bash
 ls bin/
-ppm         # CPU
-ppm_gpu     # CUDA (auto‑detected at runtime)
+prm         # CPU
+prm_gpu     # CUDA (auto‑detected at runtime)
 ```
 
 ---
@@ -68,29 +68,29 @@ ppm_gpu     # CUDA (auto‑detected at runtime)
 
 ```bash
 # Install latest version
-ppm import requests -v
+prm import requests -v
 
 # Install specific version
-ppm import pandas==3.0.1
+prm import pandas==3.0.1
 
 # Scan your script for imports and install them all
-ppm import --from server.py
+prm import --from server.py
 
 # JSON log for tooling
-ppm import flask --json > log.json
+prm import flask --json > log.json
 ```
 
 Check the populated cache:
 
 ```bash
-tree ~/.cache/ppm/
+tree ~/.cache/prm/
 ```
 
 ---
 
 ## 🖥️  GPU Acceleration
 
-When `ppm_gpu` detects an available CUDA device, each
+When `prm_gpu` detects an available CUDA device, each
 downloaded archive is checksummed inside a dedicated thread‑block.
 For machines without CUDA the tool gracefully falls back to the CPU binary.
 
@@ -107,21 +107,21 @@ Benchmark on RTX 4070:
 
 ### C
 ```c
-#include <ppm/CLI.h>
+#include <prm/CLI.h>
 int main(int argc, char **argv) {
-    return ppm_cli_run(argc, argv);   /* delegate to built‑in parser */
+    return prm_cli_run(argc, argv);   /* delegate to built‑in parser */
 }
 ```
 
 ### Python
 ```python
-from ppm import cli
+from prm import cli
 cli.main(["import", "numpy", "--verbose"])
 ```
 
 ### Cython
 ```cython
-from ppm._cli cimport import_packages
+from prm._cli cimport import_packages
 import_packages(["numpy", "scipy"], True)
 ```
 
@@ -129,10 +129,10 @@ import_packages(["numpy", "scipy"], True)
 
 ## ⚙️  Configuration
 
-`~/.config/ppm/ppm.toml` supports:
+`~/.config/prm/prm.toml` supports:
 
 ```toml
-cache_dir = "/mnt/ssd/ppm"
+cache_dir = "/mnt/ssd/prm"
 index_url = "https://pypi.org/simple"
 retries   = 3
 gpu       = true     # auto if omitted
@@ -143,7 +143,7 @@ gpu       = true     # auto if omitted
 ## 💻  Command Reference
 
 ```text
-ppm import [options]  PKG[==VER] …
+prm import [options]  PKG[==VER] …
   -f, --from <file.py>  scan Python file for imports
   -v, --verbose         progress output
   --json                machine‑readable log
@@ -161,5 +161,5 @@ ppm import [options]  PKG[==VER] …
 ---
 
 ## 📄  License
-ppm is released under the **MIT License**.  
+prm is released under the **MIT License**.  
 © 2025 Dr. Josef K. Edwards & Contributors.

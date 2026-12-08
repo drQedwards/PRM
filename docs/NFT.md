@@ -19,9 +19,9 @@ A JPEG CID or an unpinned CID makes the checker throw **HTTP 500** (`Internal Se
 | Receiver | `GBNU76JVH7DC2HXFX2OCO4LEGJSBGQOLUFI7UAQGN4RD22W2LDI5ODBB` |
 | ipfshash | `QmPKSEs7KXychweSp364bC3p62DQ4ZeFVheRXi7rFCsYad` |
 | Metadata | [ipfs.io](https://ipfs.io/ipfs/QmPKSEs7KXychweSp364bC3p62DQ4ZeFVheRXi7rFCsYad) |
-| url | https://pmll-persistent.vercel.app/ |
+| url | https://rwml-persistent.vercel.app/ |
 | Mint tx | [`98924533…`](https://stellar.expert/explorer/testnet/tx/98924533489e0c9ca2bd3437e10022d6685bcc1205d28e1a4d0a79d392acc8db) |
 
 Ops: `manageData(ipfshash)` + `changeTrust` + `payment`. No `setOptions` (quest notes say not to use flags for this one).
 
-GitBook: https://pmll-persistent.vercel.app/
+GitBook: https://rwml-persistent.vercel.app/

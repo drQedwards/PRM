@@ -1,8 +1,8 @@
 {
   "name": "graphtech.dev",
   "version": "1.0.0",
-  "mcpName": "io.github.drqedwards/pmll-memory-mcp",
-  "description": "PPM — Python Package Manager with PMLL Memory MCP server for persistent KV context memory and Q-promise deduplication.",
+  "mcpName": "io.github.drqedwards/rwml-memory-mcp",
+  "description": "PRM — Python Package Manager with PMLL Memory MCP server for persistent KV context memory and Q-promise deduplication.",
   "scripts": {
     "clean": "rm -rf dist .11tycache .cache",
     "build:ts": "node esbuild.config.mjs",
@@ -17,15 +17,15 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/drQedwards/PPM.git"
+    "url": "git+https://github.com/drQedwards/PRM.git"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/drQedwards/PPM/issues"
+    "url": "https://github.com/drQedwards/PRM/issues"
   },
-  "homepage": "https://github.com/drQedwards/PPM#readme",
+  "homepage": "https://github.com/drQedwards/PRM#readme",
   "funding": [
     {
       "type": "github",

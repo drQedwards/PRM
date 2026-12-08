@@ -1,4 +1,4 @@
-# ppm-uv-cli.toml — v0.1
+# prm-uv-cli.toml — v0.1
 version = 1
 
 [cli]
@@ -37,7 +37,7 @@ serve = "uvicorn app:app --reload"
 offline = false
 pin.numpy = "2.*"
 
-# Argument transforms so PPM flags map nicely to uv
+# Argument transforms so PRM flags map nicely to uv
 # ["incoming", "rewrite to"]
 [transforms.add]
 rewrite = [
@@ -46,7 +46,7 @@ rewrite = [
   ["--editable",    "--editable"],      # kept
 ]
 
-# Map PPM verbs to uv subcommands (keep flags pass-through where possible)
+# Map PRM verbs to uv subcommands (keep flags pass-through where possible)
 [mapping]
 init    = { cmd = "uv init" }
 add     = { cmd = "uv add" }

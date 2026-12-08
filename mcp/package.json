@@ -1,12 +1,12 @@
 {
-  "name": "pmll-memory-mcp",
+  "name": "rwml-memory-mcp",
   "version": "2.0.4",
-  "mcpName": "io.github.drqedwards/pmll-memory-mcp",
+  "mcpName": "io.github.drqedwards/rwml-memory-mcp",
   "description": "PMLL Memory MCP Server \u2014 short-term KV cache (peek), Q-promise dedup, SQLite-backed Context+ memory graph with stable hashing embeddings, and solution engine. Designed to improve context retention and retrieval for coding agents.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "pmll-memory-mcp": "dist/index.js"
+    "rwml-memory-mcp": "dist/index.js"
   },
   "files": [
     "dist",
@@ -24,7 +24,7 @@
   "keywords": [
     "mcp",
     "model-context-protocol",
-    "pmll",
+    "rwml",
     "memory",
     "kv-store",
     "q-promise",
@@ -40,7 +40,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/drQedwards/PPM.git"
+    "url": "https://github.com/drQedwards/PRM.git"
   },
   "funding": [
     {

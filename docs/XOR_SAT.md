@@ -39,7 +39,7 @@ XOR-SAT (affine Boolean constraints) is a known polynomial-time case. It is one 
 - It does **not** solve 3-SAT or general CNF. A 3-clause `(a ∨ b ∨ c)` is not an XOR constraint, and translating CNF into XOR equations does not preserve satisfiability in general.
 - There is **no** link to the Hodge conjecture or any other open problem.
 
-Where `two_sat.py` is present (drQedwards/pmll), it is the other polynomial Schaefer case in this tree: 2-SAT via implication-graph SCCs. The general CDCL solver in `SAT.h` / `SAT.py` remains the route for arbitrary CNF, with no polynomial bound.
+Where `two_sat.py` is present (drQedwards/rwml), it is the other polynomial Schaefer case in this tree: 2-SAT via implication-graph SCCs. The general CDCL solver in `SAT.h` / `SAT.py` remains the route for arbitrary CNF, with no polynomial bound.
 
 ## Tests
 

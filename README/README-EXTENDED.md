@@ -1,4 +1,4 @@
-# PPM + Q_promises — Comprehensive Project Guide
+# PRM + Q_promises — Comprehensive Project Guide
 
 A fully integrated tool‑chain for **persistent, memory‑aware AI deployment**.  
 This document aggregates **all release history (1.0 – 5.0)**, deep dives into every library, and provides practical guidance for contributors & power‑users.
@@ -9,8 +9,8 @@ This document aggregates **all release history (1.0 – 5.0)**, deep dives into 
 2. [Release Timeline](#release-timeline)
 3. [High‑Level Architecture](#high-level-architecture)
 4. [Library Reference](#library-reference)
-   * ppm.core
-   * ppm.panda
+   * prm.core
+   * prm.panda
    * Q_promises (C/Cython)
    * accelerator
 5. [CLI Cheat‑Sheet](#cli-cheat-sheet)
@@ -34,10 +34,10 @@ This document aggregates **all release history (1.0 – 5.0)**, deep dives into 
 ## Release Timeline
 | Version | Date          | Major Theme                   | Notes |
 |---------|--------------|--------------------------------|-------|
-| 1.0.0   | 2024‑01‑15    | Minimal PPM installer         | Tarball‑only install |
+| 1.0.0   | 2024‑01‑15    | Minimal PRM installer         | Tarball‑only install |
 | 2.0.0   | 2024‑06‑02    | Remote registry + venv        | JSON index for pkg discovery |
-| 3.0.0   | 2025‑02‑14    | Cython hooks + early PMLL     | `ppm build --cython` |
-| 4.0.0   | 2025‑07‑25    | Panda data layer + benchmarks | `ppm bench` CLI, `panda` sub‑pkg |
+| 3.0.0   | 2025‑02‑14    | Cython hooks + early PMLL     | `prm build --cython` |
+| 4.0.0   | 2025‑07‑25    | Panda data layer + benchmarks | `prm bench` CLI, `panda` sub‑pkg |
 | **5.0.0** | 2025‑08‑05 | **Q_promises C core, GPT‑5 demo** | PEP 517 build, FP8 kernels |
 
 ---
@@ -49,7 +49,7 @@ This document aggregates **all release history (1.0 – 5.0)**, deep dives into 
                +---------+---------+
                          |
      +-------------------▼-------------------+
-     |               PPM core               |
+     |               PRM core               |
      |  resolver | venv | build | bench ... |
      +---+-------+---+--+-------+---+-------+
          |           |              |
@@ -67,8 +67,8 @@ This document aggregates **all release history (1.0 – 5.0)**, deep dives into 
 
 ## Library Reference
 
-### ppm.core
-*Files:* `ppm/core/*.py`  
+### prm.core
+*Files:* `prm/core/*.py`  
 *Key Classes & Functions*
 | Name                | Purpose |
 |---------------------|---------|
@@ -78,7 +78,7 @@ This document aggregates **all release history (1.0 – 5.0)**, deep dives into 
 | `resolve(graph)`    | Topological ordering, conflict detection |
 | `create_venv(dest)` | Lightweight venv with shim launcher |
 
-### ppm.panda
+### prm.panda
 A thin veneer over **Pandas 3.x** featuring:
 * Lazy‑frame optimisation (out‑of‑core).  
 * GPU fallback (cuDF) if CUDA visible.  
@@ -86,7 +86,7 @@ A thin veneer over **Pandas 3.x** featuring:
 
 Example:
 ```python
-import ppm.panda as pd
+import prm.panda as pd
 df = pd.read_csv("big.csv").groupby("country").sum()
 df.to_parquet("agg.parquet")
 ```
@@ -121,12 +121,12 @@ void      q_mem_free_chain(QMemNode* head);
 
 ## CLI Cheat‑Sheet
 ```bash
-ppm install torch==2.2
-ppm list
-ppm venv create ./env
-ppm build --cython .
-ppm bench --suite pandas
-ppm q-trace 8          # visualise an 8‑node memory chain
+prm install torch==2.2
+prm list
+prm venv create ./env
+prm build --cython .
+prm bench --suite pandas
+prm q-trace 8          # visualise an 8‑node memory chain
 ```
 
 ---
@@ -136,7 +136,7 @@ ppm q-trace 8          # visualise an 8‑node memory chain
    ```bash
    cd gpt5_build && make && ./gpt5_pipeline
    ```
-   Logs three stages *load → pmll → compile* and ends with “GPT‑5 READY!”.
+   Logs three stages *load → rwml → compile* and ends with “GPT‑5 READY!”.
 
 2. **Data Engineering with Panda**  
    Notebook: `examples/panda_etl.ipynb` shows streaming CSV → GPU dataframe → parquet.
@@ -154,7 +154,7 @@ ppm q-trace 8          # visualise an 8‑node memory chain
 | From → To | Change |
 |-----------|--------|
 | `<4.x>`   | Replace `from q_promise_lib import ...` with `import Q_promises` |
-|           | Run `ppm upgrade --project` to rewrite `ppm.lock` |
+|           | Run `prm upgrade --project` to rewrite `prm.lock` |
 
 ---
 
@@ -175,9 +175,9 @@ ppm q-trace 8          # visualise an 8‑node memory chain
 
 ## Security & Compliance
 * CVE monitoring via Dependabot & safety‑db.  
-* FIPS‑compliant RNG available (`PPM_USE_FIPS=1`).  
+* FIPS‑compliant RNG available (`PRM_USE_FIPS=1`).  
 * Memory sanitiser optional build flag (`-fsanitize=address`).  
-* GDPR‑ready data erasure hooks in `ppm.core.cleanse()`.
+* GDPR‑ready data erasure hooks in `prm.core.cleanse()`.
 
 ---
 

@@ -1,7 +1,7 @@
-# LLM‑CLI‑BUILDER‑PPM
+# LLM‑CLI‑BUILDER‑PRM
 
 **Seamlessly stitch together local LLM weights (Ollama) and Python runtime
-dependencies (PPM) in one portable tool.**
+dependencies (PRM) in one portable tool.**
 
 *Version 0.1 — generated 2025-08-07*
 
@@ -9,11 +9,11 @@ dependencies (PPM) in one portable tool.**
 
 ## 📦 What is it?
 
-`llm` is a tiny C++17 utility (`LLM-CLI-BUILDER-PPM.cpp`) that:
+`llm` is a tiny C++17 utility (`LLM-CLI-BUILDER-PRM.cpp`) that:
 
 1. **Pulls** a model with `ollama pull <model>`  
-2. **Installs** any required Python wheels via `ppm import`  
-3. **Logs** provenance (SHA‑256 digests, timestamps) into the shared ppm
+2. **Installs** any required Python wheels via `prm import`  
+3. **Logs** provenance (SHA‑256 digests, timestamps) into the shared prm
    manifest so builds are fully reproducible.
 
 End result: a single command gives you an immediately runnable model
@@ -31,9 +31,9 @@ ollama run llama3:instruct          # now “just works”
 | Component | Capability |
 |-----------|------------|
 | **Ollama** | Fetches GGUF/GGML weights; supports remote, local or custom tags |
-| **PPM** | Installs wheels/tarballs into global persistent cache (`~/.cache/ppm`) |
+| **PRM** | Installs wheels/tarballs into global persistent cache (`~/.cache/prm`) |
 | **Provenance** | Computes SHA‑256 on both model weights & wheels; stores to SQLite |
-| **Verbose / JSON** | All core `ppm` flags pass‑through (`--verbose`, `--json`, `--dry-run`) |
+| **Verbose / JSON** | All core `prm` flags pass‑through (`--verbose`, `--json`, `--dry-run`) |
 | **Dependencies** | `--dep` flags or a `requirements.txt` via `llm deps` |
 
 ---
@@ -43,21 +43,21 @@ ollama run llama3:instruct          # now “just works”
 ### Prerequisites
 * C++17 compiler (GCC 9+, Clang 12+, MSVC 19.3+)
 * Ollama installed & on `$PATH`
-* PPM 6.0.0+ (CPU or GPU build)
+* PRM 6.0.0+ (CPU or GPU build)
 
 ### Compile
 
 ```bash
-g++ -std=c++17 -Iinclude -Llib -lppm_core \
-    -o llm src/LLM-CLI-BUILDER-PPM.cpp
+g++ -std=c++17 -Iinclude -Llib -lprm_core \
+    -o llm src/LLM-CLI-BUILDER-PRM.cpp
 ```
 
 ### Optional: CMake
 
 ```cmake
-find_package(ppm_core REQUIRED)
-add_executable(llm src/LLM-CLI-BUILDER-PPM.cpp)
-target_link_libraries(llm PRIVATE ppm_core)
+find_package(prm_core REQUIRED)
+add_executable(llm src/LLM-CLI-BUILDER-PRM.cpp)
+target_link_libraries(llm PRIVATE prm_core)
 ```
 
 ---
@@ -91,7 +91,7 @@ llm deps requirements.txt -v
 
 ## 🖥️ GPU Integrity Check
 
-If `ppm_gpu` exists and CUDA is available, every downloaded file (wheel or
+If `prm_gpu` exists and CUDA is available, every downloaded file (wheel or
 tarball) is hashed in parallel on the GPU, providing 10–20× speedups for large
 libraries.
 
@@ -100,7 +100,7 @@ libraries.
 ## 🗄️ Cache Layout
 
 ```
-~/.cache/ppm/
+~/.cache/prm/
 ├── wheels/
 │   └── transformers/4.42.0/<sha256>.whl
 └── models/
@@ -133,10 +133,10 @@ int main() {
 
 ## ⚙️ Configuration
 
-`~/.config/ppm/ppm.toml` supports:
+`~/.config/prm/prm.toml` supports:
 
 ```toml
-cache_dir = "/mnt/ssd/ppm"
+cache_dir = "/mnt/ssd/prm"
 index_url = "https://pypi.org/simple"
 retries   = 3
 gpu.hash  = "sha256"

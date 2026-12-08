@@ -6,8 +6,8 @@
 >
 > **v2.0.0** — Four-way benchmarked, agent_instructions workflow, combined Context+ + PMLL/peek.
 
-[![npm](https://img.shields.io/npm/v/pmll-memory-mcp)](https://www.npmjs.com/package/pmll-memory-mcp)
-[![PyPI](https://img.shields.io/pypi/v/pmll-memory-mcp)](https://pypi.org/project/pmll-memory-mcp/)
+[![npm](https://img.shields.io/npm/v/rwml-memory-mcp)](https://www.npmjs.com/package/rwml-memory-mcp)
+[![PyPI](https://img.shields.io/pypi/v/rwml-memory-mcp)](https://pypi.org/project/rwml-memory-mcp/)
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry%20Submission-blue)](https://github.com/modelcontextprotocol/servers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-%3E%3D5.0-blue)](https://www.typescriptlang.org/)
@@ -105,7 +105,7 @@ See the full [agent_instructions.md](./agent_instructions.md) for the complete 1
 
 ---
 
-`pmll-memory-mcp` is a **Model Context Protocol (MCP) server** that gives Claude Sonnet/Opus agents a persistent memory logic loop with two complementary memory layers:
+`rwml-memory-mcp` is a **Model Context Protocol (MCP) server** that gives Claude Sonnet/Opus agents a persistent memory logic loop with two complementary memory layers:
 
 - **Short-term KV cache** (5 tools) — session-isolated key-value memory with Q-promise deduplication, mirroring `PMLL.c::memory_silo_t`.
 - **Long-term memory graph** (6 tools) — adapted from [Context+](https://github.com/ForLoopCodes/contextplus) by [@ForLoopCodes](https://github.com/ForLoopCodes), providing a property graph with typed nodes, weighted edges, temporal decay scoring (e^(-λt)), and semantic search via stable hashing embeddings. **Python** persists the graph in SQLite; the **TypeScript** graph remains in-memory for the process lifetime.
@@ -119,13 +119,13 @@ The server exposes **15 tools** total across four categories.
 
 ## Why it's a premium 3rd initializer
 
-Modern Claude agent tasks routinely call Playwright, file-system tools, and other MCP servers.  Without a shared memory layer, every subtask re-initializes the same context from scratch.  `pmll-memory-mcp` eliminates this overhead with two complementary memory layers:
+Modern Claude agent tasks routinely call Playwright, file-system tools, and other MCP servers.  Without a shared memory layer, every subtask re-initializes the same context from scratch.  `rwml-memory-mcp` eliminates this overhead with two complementary memory layers:
 
 ```
 Agent task start
   ├── 1st init: Playwright MCP
   ├── 2nd init: Unstoppable Domains MCP  (see unstoppable-domains/)
-  └── 3rd init: pmll-memory-mcp   ← this server
+  └── 3rd init: rwml-memory-mcp   ← this server
         ├── Short-term: all tool calls go through peek() first
         └── Long-term: frequently accessed entries auto-promote to graph
 ```
@@ -140,14 +140,14 @@ Before **every** expensive MCP tool invocation, agents call `peek` to check the 
 // Pseudocode — what the agent does automatically via MCP tool calls
 
 // 1. Check cache before navigating
-const result = mcp.call("pmll-memory-mcp", "peek", { session_id: sid, key: "https://example.com" });
+const result = mcp.call("rwml-memory-mcp", "peek", { session_id: sid, key: "https://example.com" });
 if (result.hit) {
     const pageContent = result.value;          // ← served from PMLL silo, no browser needed
 } else {
     // 2. Cache miss — do the real work
     const pageContent = mcp.call("playwright", "navigate", { url: "https://example.com" });
     // 3. Populate the cache for future agents / subtasks
-    mcp.call("pmll-memory-mcp", "set", {
+    mcp.call("rwml-memory-mcp", "set", {
         session_id: sid,
         key: "https://example.com",
         value: pageContent,
@@ -203,14 +203,14 @@ These tools are adapted from [Context+](https://github.com/ForLoopCodes/contextp
 ### Via `npx` (recommended — no install needed)
 
 ```bash
-npx pmll-memory-mcp
+npx rwml-memory-mcp
 ```
 
 ### Via npm
 
 ```bash
-npm install -g pmll-memory-mcp
-pmll-memory-mcp          # starts the stdio MCP server
+npm install -g rwml-memory-mcp
+rwml-memory-mcp          # starts the stdio MCP server
 ```
 
 ### Claude Desktop / MCP config (`claude_desktop_config.json`)
@@ -220,9 +220,9 @@ pmll-memory-mcp          # starts the stdio MCP server
 ```json
 {
   "mcpServers": {
-    "pmll-memory-mcp": {
+    "rwml-memory-mcp": {
       "command": "npx",
-      "args": ["pmll-memory-mcp"]
+      "args": ["rwml-memory-mcp"]
     }
   }
 }
@@ -233,13 +233,13 @@ pmll-memory-mcp          # starts the stdio MCP server
 ```json
 {
   "mcpServers": {
-    "pmll-memory-mcp": {
+    "rwml-memory-mcp": {
       "command": "docker",
       "args": [
         "run", "-i",
-        "-v", "pmll_data:/app/data",
+        "-v", "rwml_data:/app/data",
         "-e", "MEMORY_FILE_PATH=/app/data/memory.jsonl",
-        "--rm", "pmll-memory-mcp"
+        "--rm", "rwml-memory-mcp"
       ]
     }
   }
@@ -258,22 +258,22 @@ Dockerfile.
 
 ```bash
 # From the repository root
-docker build -f mcp/Dockerfile -t pmll-memory-mcp .
+docker build -f mcp/Dockerfile -t rwml-memory-mcp .
 ```
 
 ### Run
 
 ```bash
-docker run --rm -i pmll-memory-mcp:latest
+docker run --rm -i rwml-memory-mcp:latest
 ```
 
 ### Run (persistent KV memory via volume)
 
 ```bash
 docker run --rm -i \
-  -v pmll_data:/app/data \
+  -v rwml_data:/app/data \
   -e MEMORY_FILE_PATH=/app/data/memory.jsonl \
-  pmll-memory-mcp:latest
+  rwml-memory-mcp:latest
 ```
 
 ### VS Code MCP configuration
@@ -285,9 +285,9 @@ Add to `.vscode/mcp.json` (or open **MCP: Open User Configuration** from the Com
 ```json
 {
   "servers": {
-    "pmll-memory-mcp": {
+    "rwml-memory-mcp": {
       "command": "npx",
-      "args": ["-y", "pmll-memory-mcp"]
+      "args": ["-y", "rwml-memory-mcp"]
     }
   }
 }
@@ -298,13 +298,13 @@ Add to `.vscode/mcp.json` (or open **MCP: Open User Configuration** from the Com
 ```json
 {
   "servers": {
-    "pmll-memory-mcp": {
+    "rwml-memory-mcp": {
       "command": "docker",
       "args": [
         "run", "-i",
-        "-v", "pmll_data:/app/data",
+        "-v", "rwml_data:/app/data",
         "-e", "MEMORY_FILE_PATH=/app/data/memory.jsonl",
-        "--rm", "pmll-memory-mcp"
+        "--rm", "rwml-memory-mcp"
       ]
     }
   }
@@ -327,7 +327,7 @@ Add to `.vscode/mcp.json` (or open **MCP: Open User Configuration** from the Com
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                pmll-memory-mcp v2.0.0               │
+│                rwml-memory-mcp v2.0.0               │
 │                                                     │
 │  ┌────────── Short-term (5 tools) ────────────┐    │
 │  │ index.ts  ──► peekContext()  ──► kv-store.ts│    │
@@ -385,4 +385,4 @@ This server is structured for submission to the [Anthropic official MCP registry
 | **Unstoppable Domains** | [`unstoppable-domains/`](./unstoppable-domains/) | HTTP (remote) | Search, purchase, and manage Web3 domain names via natural conversation. |
 | **Context+** | [github.com/ForLoopCodes/contextplus](https://github.com/ForLoopCodes/contextplus) | Integrated | Long-term semantic memory graph, adapted into `memory-graph.ts` and `solution-engine.ts`. By [@ForLoopCodes](https://github.com/ForLoopCodes). |
 
-Use all integrations together for the best agent experience: Unstoppable Domains handles domain operations, Context+ provides long-term semantic memory, and `pmll-memory-mcp` caches API responses to eliminate redundant network calls.  See [`unstoppable-domains/claude_desktop_config.json`](./unstoppable-domains/claude_desktop_config.json) for a combined Claude Desktop config.
+Use all integrations together for the best agent experience: Unstoppable Domains handles domain operations, Context+ provides long-term semantic memory, and `rwml-memory-mcp` caches API responses to eliminate redundant network calls.  See [`unstoppable-domains/claude_desktop_config.json`](./unstoppable-domains/claude_desktop_config.json) for a combined Claude Desktop config.
