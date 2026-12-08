@@ -16,7 +16,7 @@ continuations; **PMLL** owns durable memory/state (silo, `peek`,
 | **Continuation** | `then` / `catch` / `finally` handler; runs **at most once** |
 | **Scheduler** | Internal job queue drained by `qpromise_drain()` — isolated from the promise API |
 | **PMLL memory** | `memory_silo_t` via `silo_set` / `peek` / `peek_semantic` |
-| **PMLL SAT state** | Optional integer id bound on a promise (`qpromise_bind_pmll`); not a second memory store |
+| **PMLL SAT state** | Optional integer id bound on a promise (`qpromise_bind_rwml`); not a second memory store |
 
 ## Intended loop
 
@@ -69,7 +69,7 @@ qpromise_t *qpromise_catch(qpromise_t *p, qpromise_catch_fn fn, void *user);
 qpromise_t *qpromise_finally(qpromise_t *p, qpromise_finally_fn fn, void *user);
 void qpromise_drain(void);
 
-int qpromise_bind_pmll(qpromise_t *p, memory_silo_t *silo,
+int qpromise_bind_rwml(qpromise_t *p, memory_silo_t *silo,
                        const char *memory_key, int sat_state_id,
                        const char *context);
 qpromise_t *qpromise_from_peek(memory_silo_t *silo, const char *key);

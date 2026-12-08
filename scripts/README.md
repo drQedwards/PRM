@@ -1,12 +1,12 @@
 # scripts/
 
-Utility scripts for the PPM / PMLL Memory MCP project.
+Utility scripts for the PRM / PMLL Memory MCP project.
 
 ---
 
-## `pmll_to_copilot_memory.py`
+## `rwml_to_copilot_memory.py`
 
-**Purpose**: Bridge between `pmll-memory-mcp`'s in-session KV store and GitHub Copilot's
+**Purpose**: Bridge between `rwml-memory-mcp`'s in-session KV store and GitHub Copilot's
 repository memory system.  After a Copilot Coding Agent task completes and calls the `flush`
 tool, this script reads the exported KV snapshot and posts each pair as a Copilot repository
 memory via the GitHub REST API.
@@ -23,36 +23,36 @@ memory via the GitHub REST API.
 
 ```bash
 # From a snapshot file
-python scripts/pmll_to_copilot_memory.py \
+python scripts/rwml_to_copilot_memory.py \
     --snapshot snapshot.json \
-    --repo drQedwards/PPM
+    --repo drQedwards/PRM
 
 # From stdin (e.g. piped from flush output)
 echo '{"arch": "x86_64", "model": "gpt-4o"}' | \
-    python scripts/pmll_to_copilot_memory.py --repo drQedwards/PPM
+    python scripts/rwml_to_copilot_memory.py --repo drQedwards/PRM
 
 # Dry-run — prints what would be posted without hitting the API
-python scripts/pmll_to_copilot_memory.py \
+python scripts/rwml_to_copilot_memory.py \
     --snapshot snapshot.json \
-    --repo drQedwards/PPM \
+    --repo drQedwards/PRM \
     --dry-run
 
 # Export only specific keys
-python scripts/pmll_to_copilot_memory.py \
+python scripts/rwml_to_copilot_memory.py \
     --snapshot snapshot.json \
-    --repo drQedwards/PPM \
+    --repo drQedwards/PRM \
     --keys arch model task_summary
 
 # Skip trivially short / numeric values
-python scripts/pmll_to_copilot_memory.py \
+python scripts/rwml_to_copilot_memory.py \
     --snapshot snapshot.json \
-    --repo drQedwards/PPM \
+    --repo drQedwards/PRM \
     --min-importance
 
 # Provide token explicitly (overrides $GITHUB_TOKEN)
-python scripts/pmll_to_copilot_memory.py \
+python scripts/rwml_to_copilot_memory.py \
     --snapshot snapshot.json \
-    --repo drQedwards/PPM \
+    --repo drQedwards/PRM \
     --token ghp_xxxxxxxxxxxx
 ```
 
@@ -73,9 +73,9 @@ python scripts/pmll_to_copilot_memory.py \
 
 ```
 Agent task start
-  └── Copilot Coding Agent loads pmll-memory-mcp (via .github/copilot/mcp.json)
+  └── Copilot Coding Agent loads rwml-memory-mcp (via .github/copilot/mcp.json)
         └── agent calls init → peek → set → ... → flush
-              └── run: python scripts/pmll_to_copilot_memory.py \
+              └── run: python scripts/rwml_to_copilot_memory.py \
                             --snapshot snapshot.json \
                             --repo owner/repo
                     └── GitHub Copilot Memory updated ✓
@@ -84,7 +84,7 @@ Agent task start
 ### Step-by-step
 
 1. **Task start** — Copilot Coding Agent boots and reads `.github/copilot/mcp.json`, which
-   starts the `pmll-memory-mcp` stdio server via `npx pmll-memory-mcp`.
+   starts the `rwml-memory-mcp` stdio server via `npx rwml-memory-mcp`.
 
 2. **`init`** — Agent calls `init(session_id)` to allocate a 256-slot PMLL memory silo for
    the current task session.
@@ -95,8 +95,8 @@ Agent task start
 
 4. **`flush`** — At task completion the agent calls `flush(session_id)`.  The server returns
    `{"status": "flushed", "cleared_count": N}`.  Before clearing, save the session snapshot to
-   a JSON file (see the server's `_slots` dict in `mcp/pmll_memory_mcp/kv_store.py`).
+   a JSON file (see the server's `_slots` dict in `mcp/rwml_memory_mcp/kv_store.py`).
 
-5. **Bridge script** — Run `pmll_to_copilot_memory.py` with the snapshot to promote important
+5. **Bridge script** — Run `rwml_to_copilot_memory.py` with the snapshot to promote important
    KV pairs to durable GitHub Copilot repository memories, so they survive across future
    agent sessions.

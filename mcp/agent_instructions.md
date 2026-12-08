@@ -6,7 +6,7 @@ Context+ gives you structural awareness of the entire codebase without reading e
 
 ## PMLL Short-Term KV Memory (5 Tools)
 
-Before every expensive MCP tool invocation, agents MUST use the PMLL short-term KV memory tools to check the cache. This eliminates redundant calls and accelerates task execution. These tools are provided by the [`pmll-memory-mcp`](https://www.npmjs.com/package/pmll-memory-mcp) server (see [mcp/README.md](./README.md)).
+Before every expensive MCP tool invocation, agents MUST use the PMLL short-term KV memory tools to check the cache. This eliminates redundant calls and accelerates task execution. These tools are provided by the [`rwml-memory-mcp`](https://www.npmjs.com/package/rwml-memory-mcp) server (see [mcp/README.md](./README.md)).
 
 | Tool      | Input                                              | Description                                                |
 |-----------|----------------------------------------------------|------------------------------------------------------------|

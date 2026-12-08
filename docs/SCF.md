@@ -31,7 +31,7 @@ Open Track fit: this is not a wallet SDK wrap, not an existing DeFi building-blo
 
 ## Live evidence (do not invent IDs)
 
-Full explorer table: [`docs/STELLAR.md`](STELLAR.md). Invoke API: [`pmll/SKILL.md`](https://github.com/drQedwards/pmll/blob/main/SKILL.md).
+Full explorer table: [`docs/STELLAR.md`](STELLAR.md). Invoke API: [`rwml/SKILL.md`](https://github.com/drQedwards/rwml/blob/main/SKILL.md).
 
 | | |
 |---|---|
@@ -45,7 +45,7 @@ Full explorer table: [`docs/STELLAR.md`](STELLAR.md). Invoke API: [`pmll/SKILL.m
 | First mainnet `store` | [`a64481fe…`](https://stellar.expert/explorer/public/tx/a64481feb3aaf8d4ee1a383dfb3b1633b23df5a38d1b61d7c07f9e672f144bbf) |
 | First mainnet `get` | `1445bb037d8948ac03687ede656c27bc480a74db74a88224821379280d9e64d1` |
 
-On-chain API: `init(admin)`, `store(id, commitment)`, `get(id)`, `bump(id)`. Events `(pmll, anchor)`. TTL ~30 days. **`store` / `bump` are admin-only.** There is no permissionless write path.
+On-chain API: `init(admin)`, `store(id, commitment)`, `get(id)`, `bump(id)`. Events `(rwml, anchor)`. TTL ~30 days. **`store` / `bump` are admin-only.** There is no permissionless write path.
 
 ---
 
@@ -60,7 +60,7 @@ Grant reviewers should see hustle, not an unsupervised agent with a key.
 3. Human funds (here: Circle CCTP V2 Base → Stellar USDC → XLM).
 4. Human signs deploy / init / store on **mainnet**.
 5. Human (or agent under instruction) calls `get` and **refuses** the write if the digest does not match.
-6. Human restores operator-facing docs when an agent clobbers them (PPM `README.md` was overwritten to a 23-byte placeholder on 2026-08-31 and restored from git history in commit [`e71765bc`](https://github.com/drQedwards/PPM/commit/e71765bc309ebf86cff51ae27190a22e7bd97d99)).
+6. Human restores operator-facing docs when an agent clobbers them (PRM `README.md` was overwritten to a 23-byte placeholder on 2026-08-31 and restored from git history in commit [`e71765bc`](https://github.com/drQedwards/PRM/commit/e71765bc309ebf86cff51ae27190a22e7bd97d99)).
 
 **Hard rules**
 
@@ -76,11 +76,11 @@ This week the human path was: recover the workstation after a brick → authoriz
 
 ## Value as a tool-solver (Drips + Stellar Wave 8)
 
-[Drips project](https://www.drips.network/app/projects/github/drQedwards/PPM?exact) is where the **C primitive** was listed for retroactive / streaming support (`drQedwards/PPM`, splits toward maintainers and `drQedwards/contextplus`).
+[Drips project](https://www.drips.network/app/projects/github/drQedwards/PRM?exact) is where the **C primitive** was listed for retroactive / streaming support (`drQedwards/PRM`, splits toward maintainers and `drQedwards/contextplus`).
 
 [Stellar Wave 8](https://www.drips.network/wave/stellar) ran **24 Aug 12:00 – 31 Aug 12:00**, $75,000 contributor pool. Wave is a 7-day issue sprint: contributors fix, merge, earn points, get paid in USDC on Stellar.
 
-**What PPM / PMLL solves for that loop**
+**What PRM / PMLL solves for that loop**
 
 Wave contributors and maintainers are already doing high-volume, short-lived agent-assisted work. The failure mode is hallucinated context: an agent that “remembers” a contract ID, an NFT, or a social payload and writes it into the next PR or the next on-chain call.
 
@@ -89,8 +89,8 @@ The solver:
 | Layer | Role |
 |-------|------|
 | C core (`Ppm.c` / `PMLL.c`) | Deterministic local primitive (hermetic env, silo) |
-| MCP (`pmll-memory-mcp`) | Agent `peek` before expensive tools; short-term KV + long-term graph |
-| `pmll-anchor` | Optional Stellar receipt: 32-byte commitment the human authorized |
+| MCP (`rwml-memory-mcp`) | Agent `peek` before expensive tools; short-term KV + long-term graph |
+| `rwml-anchor` | Optional Stellar receipt: 32-byte commitment the human authorized |
 | Human | Navigates path, signs, refuses bad IDs |
 
 We are **not** claiming a Wave 8 payout in this brief. We are claiming the **tooling shape** Wave-style work needs: a memory layer that cannot be NFT-injected, and a Stellar commitment that only a human can finalize.
@@ -103,7 +103,7 @@ We are **not** claiming a Wave 8 payout in this brief. We are claiming the **too
 |-------|----------------|
 | Title | Secure Memory Persistence in Agentic Wallets |
 | Website | https://github.com/drqedwards/contextplus |
-| Planned Stellar integration / origin | https://www.drips.network/app/projects/github/drQedwards/PPM?exact |
+| Planned Stellar integration / origin | https://www.drips.network/app/projects/github/drQedwards/PRM?exact |
 | Track | OpenTrack |
 | Submitter | Individual |
 | Referral | No |
@@ -149,14 +149,14 @@ Agents (including Grok in this operator's loop) **assist** with documentation, i
 
 | | |
 |---|---|
-| This brief | https://github.com/drQedwards/PPM/blob/main/docs/SCF.md |
-| Discord paste | https://github.com/drQedwards/PPM/blob/main/docs/SCF-DISCORD.md |
-| Live IDs | https://github.com/drQedwards/PPM/blob/main/docs/STELLAR.md |
-| Contract + skill | https://github.com/drQedwards/pmll |
-| Drips origin | https://www.drips.network/app/projects/github/drQedwards/PPM?exact |
+| This brief | https://github.com/drQedwards/PRM/blob/main/docs/SCF.md |
+| Discord paste | https://github.com/drQedwards/PRM/blob/main/docs/SCF-DISCORD.md |
+| Live IDs | https://github.com/drQedwards/PRM/blob/main/docs/STELLAR.md |
+| Contract + skill | https://github.com/drQedwards/rwml |
+| Drips origin | https://www.drips.network/app/projects/github/drQedwards/PRM?exact |
 | Context+ (form website) | https://github.com/drQedwards/contextplus |
-| Demo | https://ppm-one.vercel.app |
-| MCP | `npx pmll-memory-mcp` · `pip install pmll-memory-mcp` |
+| Demo | https://prm-one.vercel.app |
+| MCP | `npx rwml-memory-mcp` · `pip install rwml-memory-mcp` |
 | SCF handbook Open Track | https://stellar.gitbook.io/scf-handbook/scf-awards/build-award/open-track |
 | Interest / dashboard | https://communityfund.stellar.org |
 

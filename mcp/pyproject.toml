@@ -1,5 +1,5 @@
 [project]
-name = "pmll-memory-mcp"
+name = "rwml-memory-mcp"
 version = "2.0.4"
 description = "PMLL Memory MCP Server v2 — persistent memory logic loop with short-term KV cache (peek pattern), Q-promise deduplication, Context+ long-term semantic memory graph, and solution engine. Four-way benchmarked: Combined Context+ + PMLL/peek delivers 36ms (TS) / 78ms (PY) total — fastest configuration. 15 tools, agent_instructions workflow included. 99% accuracy in Claude Sonnet/Opus agent tasks."
 readme = "README.md"
@@ -9,7 +9,7 @@ requires-python = ">=3.11"
 keywords = [
     "mcp",
     "model-context-protocol",
-    "pmll",
+    "rwml",
     "memory",
     "kv-store",
     "q-promise",
@@ -40,13 +40,13 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/drQedwards/PPM"
-Repository = "https://github.com/drQedwards/PPM"
-Issues = "https://github.com/drQedwards/PPM/issues"
-Changelog = "https://github.com/drQedwards/PPM/releases"
+Homepage = "https://github.com/drQedwards/PRM"
+Repository = "https://github.com/drQedwards/PRM"
+Issues = "https://github.com/drQedwards/PRM/issues"
+Changelog = "https://github.com/drQedwards/PRM/releases"
 
 [project.scripts]
-pmll-memory-mcp = "pmll_memory_mcp.server:main"
+rwml-memory-mcp = "rwml_memory_mcp.server:main"
 
 [build-system]
 requires = ["hatchling"]

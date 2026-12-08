@@ -1,7 +1,7 @@
 # Fly.io config for the PMLL memory MCP server (mcp/), served over
-# Streamable HTTP at https://pmll.fly.dev/mcp. Build context is the repo
+# Streamable HTTP at https://rwml.fly.dev/mcp. Build context is the repo
 # root; the root .dockerignore limits it to mcp/.
-app = "pmll"
+app = "rwml"
 
 [build]
   dockerfile = "mcp/Dockerfile"

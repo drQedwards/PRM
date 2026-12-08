@@ -1,23 +1,23 @@
-# PPM — Python Package Manager
+# PRM — Persistent Recursive Memory
 
-**pypm** packaging CLI with shared **PMLL** memory + Q-promise. Sibling: [drQedwards/pmll](https://github.com/drQedwards/pmll).
+**pypm** packaging CLI with shared **RWML** memory + Q-promise. Sibling: [drQedwards/pmll](https://github.com/drQedwards/pmll).
 
 ![CI](https://img.shields.io/badge/build-passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Version](https://img.shields.io/badge/pypm-0.0.3--dev-yellow)
-[![npm](https://img.shields.io/npm/v/pmll-memory-mcp?label=pmll-memory-mcp)](https://www.npmjs.com/package/pmll-memory-mcp)
+[![npm](https://img.shields.io/npm/v/rwml-memory-mcp?label=rwml-memory-mcp)](https://www.npmjs.com/package/rwml-memory-mcp)
 [![Sponsor](https://img.shields.io/badge/sponsor-DrQedwards-ea4aaa?logo=github-sponsors)](https://github.com/sponsors/DrQedwards)
 
-Live Stellar `pmll-anchor` IDs: [docs/STELLAR.md](docs/STELLAR.md) · skills: [SKILL.md](SKILL.md) · promises: [Q_promise_lib/README.md](Q_promise_lib/README.md).
+Live Stellar `rwml-anchor` IDs: [docs/STELLAR.md](docs/STELLAR.md) · skills: [SKILL.md](SKILL.md) · promises: [Q_promise_lib/README.md](Q_promise_lib/README.md).
 
-> **TL;DR**: PPM packages Python (C CLI). Shared **PMLL** owns **memory/state** (`memory_silo_t`, exact `peek` + semantic `peek_semantic`,
-> SAT bridge, `init_pml`). Q-promise owns **temporal/control-flow** (`qpromise_*`, `libqpromise.so`)
+> **TL;DR**: PRM packages Python (C CLI). Shared **RWML** owns **memory/state** (`memory_silo_t`, exact `peek` + semantic `peek_semantic`,
+> SAT bridge, `init_rwml`). Q-promise owns **temporal/control-flow** (`qpromise_*`, `libqpromise.so`)
 > — it does **not** replace the silo. Optional Stellar commitments hash off-chain
-> `CodeworkPayload`s into 32-byte digests via `pmll-anchor` (ABI: init/store/get/bump).
+> `CodeworkPayload`s into 32-byte digests via `rwml-anchor` (ABI: init/store/get/bump).
 > Companion packaging CLI + MCP memory server live in-tree.
 
-PMLL provides durable structured memory for agent workflows, alongside a PPM packaging CLI
-(hermetic bundles, plugins, signing) and the [PMLL Memory MCP server](#-pmll-memory-mcp-server).
+RWML provides durable structured memory for agent workflows, alongside a PRM packaging CLI
+(hermetic bundles, plugins, signing) and the [RWML Memory MCP server](#-rwml-memory-mcp-server).
 Long-term graph tools adapt [Context+](https://github.com/ForLoopCodes/contextplus).
 
 ---
@@ -31,8 +31,8 @@ Long-term graph tools adapt [Context+](https://github.com/ForLoopCodes/contextpl
 5. [GPU & Security Features](#-gpu--security-features)
 6. [Plugin System](#-plugin-system)
 7. [Configuration](#configuration)
-8. [PMLL Memory MCP Server](#-pmll-memory-mcp-server)
-9. [Stellar commitments](#-stellar-commitments-pmll-anchor)
+8. [RWML Memory MCP Server](#-rwml-memory-mcp-server)
+9. [Stellar commitments](#-stellar-commitments-rwml-anchor)
 10. [Architecture](#-architecture)
 11. [Release Notes](#-release-notes)
 12. [Roadmap](#-roadmap)
@@ -48,7 +48,7 @@ Two complementary layers — **not** substitutes for each other:
 
 | Layer | Owns | Key surface |
 |-------|------|-------------|
-| **PMLL** | Durable memory / state | `memory_silo_t`, `peek` / `peek_semantic`, `silo_set`, SAT bridge, `init_pml` |
+| **RWML** | Durable memory / state | `memory_silo_t`, `peek` / `peek_semantic`, `silo_set`, SAT bridge, `init_rwml` |
 | **Q-promise** | Temporal / control-flow | `qpromise_*` API, `libqpromise.so`, deferred `qpromise_drain()` |
 
 Q-promise does **not** replace the silo. A promise may *reference* a memory key (and optional SAT state id); results are committed back with `silo_set` / `qpromise_resolve_commit`.
@@ -67,18 +67,18 @@ retrieve (peek / peek_semantic)
 
 **Thread safety:** the C Q-promise drain is **single-threaded**. Continuations run only during `qpromise_drain()` on the calling thread; callers must externally serialize access. Details: [`Q_promise_lib/README.md`](Q_promise_lib/README.md).
 
-### C core (PMLL)
+### C core (RWML)
 
-Headers: `PMLL.h` · implementation: `PMLL.c`
+Headers: `RWML.h` · implementation: `RWML.c`
 
 | Symbol | Role |
 |--------|------|
-| `memory_silo_t` | Associative/semantic silo: `tree`, `slots[]`, `embed_dim` (`PMLL_EMBED_DIM=32`), `slot_count` |
+| `memory_silo_t` | Associative/semantic silo: `tree`, `slots[]`, `embed_dim` (`RWML_EMBED_DIM=32`), `slot_count` |
 | `silo_slot_t` | `key`, `content`, `embedding`, `resolved` |
 | `init_silo` / `free_silo` / `silo_set` | Allocate, free, write key/content + embedding |
 | `peek` | Exact key, else index |
 | `peek_semantic` | Cosine ≥ `min_sim` over embeddings (`silo_embed_text`, `silo_cosine_similarity`) |
-| `init_pml` | Sets every `assignment[i] = -1` (**undecided**) |
+| `init_rwml` | Sets every `assignment[i] = -1` (**undecided**) |
 | `check_conflict` | Treats `-1` as undecided (not sticky false from zero-fill) |
 | `sat_bridge_*` | Map 3SAT tokens → associative string literals in the silo |
 
@@ -96,12 +96,12 @@ Build / test / API: **[`Q_promise_lib/README.md`](Q_promise_lib/README.md)** (au
 | `pypm plugin run NAME …`   | Executes `pypm_plugin_main()` inside the named plugin                        |
 | `pypm pypylock [-o FILE]`  | Bundles **every wheel + interpreter** into `dist/venv.tar.gz` (or FILE)     |
 | `pypm version`             | Prints the current CLI version                                               |
-| `ppm import PKG`           | Import and cache a package with GPU-accelerated hash verification            |
-| `ppm add PKG --lock`       | Add packages and update the lockfile                                         |
-| `ppm plan` / `ppm apply`   | Plan dependency changes, then apply them with an audit trail                 |
-| `ppm snapshot` / `ppm rollback` | Snapshot the environment; roll back to any prior state               |
-| `ppm sign` / `ppm verify`  | Sign artifacts (Ed25519) and verify cryptographic receipts                   |
-| `ppm sbom`                 | Generate a Software Bill of Materials (SBOM)                                 |
+| `prm import PKG`           | Import and cache a package with GPU-accelerated hash verification            |
+| `prm add PKG --lock`       | Add packages and update the lockfile                                         |
+| `prm plan` / `prm apply`   | Plan dependency changes, then apply them with an audit trail                 |
+| `prm snapshot` / `prm rollback` | Snapshot the environment; roll back to any prior state               |
+| `prm sign` / `prm verify`  | Sign artifacts (Ed25519) and verify cryptographic receipts                   |
+| `prm sbom`                 | Generate a Software Bill of Materials (SBOM)                                 |
 
 *Road-mapped:* SAT dependency solver (the standalone `SAT.c` CDCL solver exists but is not yet used for resolution), parallel wheel cache, workspaces with single lockfile,
 WASM wheel resolution, Conda & Poetry import plugins.
@@ -120,8 +120,8 @@ WASM wheel resolution, Conda & Poetry import plugins.
 ### Build & first run
 
 ```bash
-git clone https://github.com/drQedwards/PPM.git
-cd PPM
+git clone https://github.com/drQedwards/PRM.git
+cd PRM
 cc -Wall -Wextra -ldl -lcurl -o pypm Ppm.c
 ./pypm doctor        # Diagnose your dev box
 ./pypm sandbox       # Spin up a throw-away REPL playground
@@ -139,8 +139,8 @@ cd ..
 ### Optional: CUDA-accelerated build
 
 ```bash
-nvcc -O3 CLI/CLI.cu -lcuda -o ppm-gpu
-./ppm-gpu import transformers torch --verbose
+nvcc -O3 CLI/CLI.cu -lcuda -o prm-gpu
+./prm-gpu import transformers torch --verbose
 ```
 
 ---
@@ -151,19 +151,19 @@ nvcc -O3 CLI/CLI.cu -lcuda -o ppm-gpu
 
 ```bash
 # Import a single package
-ppm import transformers
+prm import transformers
 
 # Import with a specific version
-ppm import transformers==4.43.3
+prm import transformers==4.43.3
 
 # Import multiple packages
-ppm import transformers torch numpy
+prm import transformers torch numpy
 
 # Scan a Python file for imports and install them
-ppm import --from-file my_script.py
+prm import --from-file my_script.py
 
 # Verbose — watch what's happening
-ppm import transformers --verbose
+prm import transformers --verbose
 # 🔍 Resolving transformers...
 # ⬇️  Downloading transformers-4.43.3-py3-none-any.whl
 # 🔐 GPU integrity check: PASSED
@@ -173,9 +173,9 @@ ppm import transformers --verbose
 ### Project initialization
 
 ```bash
-ppm init
+prm init
 # Creates:
-# .ppm/
+# .prm/
 # ├── ledger.jsonl      ← append-only operation log
 # ├── state.json        ← current state
 # ├── lock.json         ← dependency lockfile
@@ -185,26 +185,26 @@ ppm init
 ### Dependency resolution & locking
 
 ```bash
-ppm add transformers torch==2.4.0 --lock
+prm add transformers torch==2.4.0 --lock
 
-ppm plan
+prm plan
 # { "plan": "install", "packages": { "transformers": "4.43.3", ... } }
 
-ppm apply --note "Added ML stack"
+prm apply --note "Added ML stack"
 ```
 
 ### Snapshot & rollback
 
 ```bash
-ppm snapshot --name "before-upgrade"
-ppm snapshots
-ppm rollback before-upgrade
+prm snapshot --name "before-upgrade"
+prm snapshots
+prm rollback before-upgrade
 ```
 
 ### Environment diagnostics
 
 ```bash
-ppm doctor
+prm doctor
 # ✅ Python dev headers found
 # ✅ C compiler available
 # ✅ CUDA toolkit available
@@ -214,14 +214,14 @@ ppm doctor
 ### Sandbox
 
 ```bash
-ppm sandbox                 # ephemeral temp directory
-ppm sandbox -d /tmp/mydir   # custom directory
+prm sandbox                 # ephemeral temp directory
+prm sandbox -d /tmp/mydir   # custom directory
 ```
 
 ### Hermetic packaging
 
 ```bash
-ppm pypylock -o production-env.tar.gz
+prm pypylock -o production-env.tar.gz
 ```
 
 ---
@@ -231,7 +231,7 @@ ppm pypylock -o production-env.tar.gz
 ### GPU-accelerated hash verification
 
 ```bash
-ppm import torch --verbose
+prm import torch --verbose
 # 🚀 GPU hash verification: SHA-256 computed on device
 # ✅ Integrity verified: e3b0c44298fc1c149afbf4c8996fb924...
 ```
@@ -239,25 +239,25 @@ ppm import torch --verbose
 ### GPU backend selection
 
 ```bash
-ppm ensure transformers --gpu auto    # auto-detect CUDA
-ppm ensure transformers --gpu cu121  # force CUDA 12.1
-ppm ensure transformers --gpu cpu    # CPU-only
+prm ensure transformers --gpu auto    # auto-detect CUDA
+prm ensure transformers --gpu cu121  # force CUDA 12.1
+prm ensure transformers --gpu cpu    # CPU-only
 ```
 
 ### Ed25519 cryptographic signing
 
 ```bash
-ppm keygen --out-priv ed25519.priv --out-pub ed25519.pub
-ppm sign   --sk ed25519.priv --file torch-2.4.0-*.whl --gpu ./libbreath_gpu.so
-ppm verify --receipt torch-2.4.0-*.whl.receipt.json   --file torch-2.4.0-*.whl
+prm keygen --out-priv ed25519.priv --out-pub ed25519.pub
+prm sign   --sk ed25519.priv --file torch-2.4.0-*.whl --gpu ./libbreath_gpu.so
+prm verify --receipt torch-2.4.0-*.whl.receipt.json   --file torch-2.4.0-*.whl
 ```
 
 ### Provenance & SBOM
 
 ```bash
-ppm sbom        --out project-sbom.json
-ppm provenance  --out provenance.json
-ppm graph --dot | dot -Tpng -o deps.png
+prm sbom        --out project-sbom.json
+prm provenance  --out provenance.json
+prm graph --dot | dot -Tpng -o deps.png
 ```
 
 ---
@@ -266,10 +266,10 @@ ppm graph --dot | dot -Tpng -o deps.png
 
 ```bash
 # Install a plugin
-ppm plugin add auditwheel https://cdn.example.com/auditwheel.so
+prm plugin add auditwheel https://cdn.example.com/auditwheel.so
 
 # Run it
-ppm plugin run auditwheel repair --wheel torch-2.4.0-cp310-linux_x86_64.whl
+prm plugin run auditwheel repair --wheel torch-2.4.0-cp310-linux_x86_64.whl
 ```
 
 ### Writing a plugin (C)
@@ -298,11 +298,11 @@ pypm plugin run hello
 ### `pypm.toml`
 
 ```toml
-[tool.ppm]
+[tool.prm]
 python = "^3.10"
 default_gpu = "auto"
 
-[tool.ppm.backends]
+[tool.prm.backends]
 cpu.index   = "https://download.pytorch.org/whl/cpu"
 cu121.index = "https://download.pytorch.org/whl/cu121"
 cu122.index = "https://download.pytorch.org/whl/cu122"
@@ -321,29 +321,29 @@ export CUDA_VISIBLE_DEVICES=0               # control GPU usage
 
 ---
 
-## 🧠 PMLL Memory MCP Server
+## 🧠 RWML Memory MCP Server
 
 > **Persistent memory logic loop with short-term KV context memory, Q-promise
 > deduplication, and [Context+](https://github.com/ForLoopCodes/contextplus) long-term
 > memory graph designed to improve context retention and retrieval for coding agents.**
 
-[![npm](https://img.shields.io/npm/v/pmll-memory-mcp?label=pmll-memory-mcp)](https://www.npmjs.com/package/pmll-memory-mcp)
-[![PyPI](https://img.shields.io/pypi/v/pmll-memory-mcp)](https://pypi.org/project/pmll-memory-mcp/)
+[![npm](https://img.shields.io/npm/v/rwml-memory-mcp?label=rwml-memory-mcp)](https://www.npmjs.com/package/rwml-memory-mcp)
+[![PyPI](https://img.shields.io/pypi/v/rwml-memory-mcp)](https://pypi.org/project/rwml-memory-mcp/)
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry%20Submission-blue)](https://github.com/modelcontextprotocol/servers)
 
-`pmll-memory-mcp` is a **Model Context Protocol (MCP) server** with complementary
+`rwml-memory-mcp` is a **Model Context Protocol (MCP) server** with complementary
 short-term KV and optional long-term graph layers. Server construction prefers
 `MCPServer` (mcp 2.x) and falls back to `FastMCP` (mcp 1.x) — see
-`mcp/pmll_memory_mcp/server.py`.
+`mcp/rwml_memory_mcp/server.py`.
 
 Ground tool names in code: TypeScript (`mcp/src/index.ts`) has 15 tools including
-`graphql` and names like `create_relation`; Python (`mcp/pmll_memory_mcp/server.py`)
+`graphql` and names like `create_relation`; Python (`mcp/rwml_memory_mcp/server.py`)
 has 14 tools (no `graphql`) with several longer names such as `create_memory_relation`.
-A ctypes demo in `Ppm-lib/pmll_mcp/` loads `libqpromise.so` via `qpromise_*`.
+A ctypes demo in `Ppm-lib/rwml_mcp/` loads `libqpromise.so` via `qpromise_*`.
 
 Memory layers:
 
-- **Short-term KV cache** (5 tools) — session-isolated key-value memory with Q-promise deduplication, mirroring `PMLL.c::memory_silo_t`.
+- **Short-term KV cache** (5 tools) — session-isolated key-value memory with Q-promise deduplication, mirroring `RWML.c::memory_silo_t`.
 - **Long-term memory graph** (6 tools) — adapted from [Context+](https://github.com/ForLoopCodes/contextplus) by [@ForLoopCodes](https://github.com/ForLoopCodes), providing a SQLite-backed property graph with typed nodes, weighted edges, temporal decay scoring (e^(-λt)), and semantic search via stable hashing embeddings.
 - **Solution engine** (3 tools) — bridges both layers with unified context resolution (short-term → long-term → miss), auto-promotion of frequently accessed entries, and unified memory status views.
 
@@ -353,13 +353,13 @@ Tool counts differ by implementation (TS 15 incl. `graphql`; Python 14 — see n
 
 ### Why it's a premium 3rd initializer
 
-Modern Claude agent tasks routinely call Playwright, file-system tools, and other MCP servers.  Without a shared memory layer, every subtask re-initializes the same context from scratch.  `pmll-memory-mcp` eliminates this overhead with two complementary memory layers:
+Modern Claude agent tasks routinely call Playwright, file-system tools, and other MCP servers.  Without a shared memory layer, every subtask re-initializes the same context from scratch.  `rwml-memory-mcp` eliminates this overhead with two complementary memory layers:
 
 ```
 Agent task start
   ├── 1st init: Playwright MCP
   ├── 2nd init: Unstoppable Domains MCP  (see unstoppable-domains/)
-  └── 3rd init: pmll-memory-mcp   ← this server
+  └── 3rd init: rwml-memory-mcp   ← this server
         ├── Short-term: all tool calls go through peek() first
         └── Long-term: frequently accessed entries auto-promote to graph
 ```
@@ -372,14 +372,14 @@ Before **every** expensive MCP tool invocation, agents call `peek` to check the 
 // Pseudocode — what the agent does automatically via MCP tool calls
 
 // 1. Check cache before navigating
-const result = mcp.call("pmll-memory-mcp", "peek", { session_id: sid, key: "https://example.com" });
+const result = mcp.call("rwml-memory-mcp", "peek", { session_id: sid, key: "https://example.com" });
 if (result.hit) {
-    const pageContent = result.value;          // ← served from PMLL silo, no browser needed
+    const pageContent = result.value;          // ← served from RWML silo, no browser needed
 } else {
     // 2. Cache miss — do the real work
     const pageContent = mcp.call("playwright", "navigate", { url: "https://example.com" });
     // 3. Populate the cache for future agents / subtasks
-    mcp.call("pmll-memory-mcp", "set", {
+    mcp.call("rwml-memory-mcp", "set", {
         session_id: sid,
         key: "https://example.com",
         value: pageContent,
@@ -431,21 +431,21 @@ These tools are adapted from [Context+](https://github.com/ForLoopCodes/contextp
 #### Via `npx` (recommended — no install needed)
 
 ```bash
-npx pmll-memory-mcp
+npx rwml-memory-mcp
 ```
 
 #### Via npm
 
 ```bash
-npm install -g pmll-memory-mcp
-pmll-memory-mcp          # starts the stdio MCP server
+npm install -g rwml-memory-mcp
+rwml-memory-mcp          # starts the stdio MCP server
 ```
 
 #### Via pip (Python)
 
 ```bash
-pip install pmll-memory-mcp
-pmll-memory-mcp          # starts the stdio MCP server
+pip install rwml-memory-mcp
+rwml-memory-mcp          # starts the stdio MCP server
 ```
 
 ### Claude Desktop / MCP config (`claude_desktop_config.json`)
@@ -457,7 +457,7 @@ pmll-memory-mcp          # starts the stdio MCP server
   "tools": [
     {
       "name": "init",
-      "description": "Set up PMLL silo and Q-promise state for a session. Call once at task start.",
+      "description": "Set up RWML silo and Q-promise state for a session. Call once at task start.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -676,13 +676,13 @@ pmll-memory-mcp          # starts the stdio MCP server
 ```json
 {
   "mcpServers": {
-    "pmll-memory-mcp": {
+    "rwml-memory-mcp": {
       "command": "docker",
       "args": [
         "run", "-i",
-        "-v", "pmll_data:/app/data",
+        "-v", "rwml_data:/app/data",
         "-e", "MEMORY_FILE_PATH=/app/data/memory.jsonl",
-        "--rm", "pmll-memory-mcp"
+        "--rm", "rwml-memory-mcp"
       ]
     }
   }
@@ -698,9 +698,9 @@ Add to `.vscode/mcp.json` (or open **MCP: Open User Configuration** from the Com
 ```json
 {
   "servers": {
-    "pmll-memory-mcp": {
+    "rwml-memory-mcp": {
       "command": "npx",
-      "args": ["-y", "pmll-memory-mcp"]
+      "args": ["-y", "rwml-memory-mcp"]
     }
   }
 }
@@ -711,13 +711,13 @@ Add to `.vscode/mcp.json` (or open **MCP: Open User Configuration** from the Com
 ```json
 {
   "servers": {
-    "pmll-memory-mcp": {
+    "rwml-memory-mcp": {
       "command": "docker",
       "args": [
         "run", "-i",
-        "-v", "pmll_data:/app/data",
+        "-v", "rwml_data:/app/data",
         "-e", "MEMORY_FILE_PATH=/app/data/memory.jsonl",
-        "--rm", "pmll-memory-mcp"
+        "--rm", "rwml-memory-mcp"
       ]
     }
   }
@@ -728,16 +728,16 @@ Add to `.vscode/mcp.json` (or open **MCP: Open User Configuration** from the Com
 
 ```bash
 # Build from the repository root
-docker build -f mcp/Dockerfile -t pmll-memory-mcp .
+docker build -f mcp/Dockerfile -t rwml-memory-mcp .
 
 # Run
-docker run --rm -i pmll-memory-mcp:latest
+docker run --rm -i rwml-memory-mcp:latest
 
 # Run with persistent KV memory via volume
 docker run --rm -i \
-  -v pmll_data:/app/data \
+  -v rwml_data:/app/data \
   -e MEMORY_FILE_PATH=/app/data/memory.jsonl \
-  pmll-memory-mcp:latest
+  rwml-memory-mcp:latest
 ```
 
 ### Companion servers & integrations
@@ -751,12 +751,12 @@ Full MCP server documentation: [`mcp/README.md`](mcp/README.md)
 
 ---
 
-## ⚓ Stellar commitments (`pmll-anchor`)
+## ⚓ Stellar commitments (`rwml-anchor`)
 
-Memory / codework payloads stay **off-chain**. Optional **32-byte SHA-256 commitments** are **live on Stellar mainnet** via Soroban `pmll-anchor` (shared with [`drQedwards/pmll`](https://github.com/drQedwards/pmll)).
+Memory / codework payloads stay **off-chain**. Optional **32-byte SHA-256 commitments** are **live on Stellar mainnet** via Soroban `rwml-anchor` (shared with [`drQedwards/pmll`](https://github.com/drQedwards/pmll)).
 ABI unchanged: `init` / `store` / `get` / `bump` only — do not invent fields or contract IDs.
-This PPM tree may **not** include the full `pmll-anchor/` contract sources; typed payload is still mirrored as [`skill.ts`](./skill.ts).
-Invoke docs / contract source: [pmll/SKILL.md](https://github.com/drQedwards/pmll/blob/main/SKILL.md). Local summary: [`SKILL.md`](./SKILL.md).
+This PRM tree may **not** include the full `rwml-anchor/` contract sources; typed payload is still mirrored as [`skill.ts`](./skill.ts).
+Invoke docs / contract source: [rwml/SKILL.md](https://github.com/drQedwards/pmll/blob/main/SKILL.md). Local summary: [`SKILL.md`](./SKILL.md).
 
 | Network | Contract ID | Explorer |
 |---------|-------------|---------| 
@@ -765,7 +765,7 @@ Invoke docs / contract source: [pmll/SKILL.md](https://github.com/drQedwards/pml
 
 Admin: `GBFOFCD3XDANQWSGMHKJJ2V3YXS2QQD7RNC4LMDBVNBTUJOQZ3RLSB3E` · wasm hash `1b6ad9c574e0f5c9e39968f836a410c03adcf057afa93a63d2710bd30fdd53ba`
 
-Skills summary: [`SKILL.md`](./SKILL.md) · full invoke docs: [pmll/SKILL.md](https://github.com/drQedwards/pmll/blob/main/SKILL.md)
+Skills summary: [`SKILL.md`](./SKILL.md) · full invoke docs: [rwml/SKILL.md](https://github.com/drQedwards/pmll/blob/main/SKILL.md)
 
 ---
 
@@ -789,7 +789,7 @@ Skills summary: [`SKILL.md`](./SKILL.md) · full invoke docs: [pmll/SKILL.md](ht
                        └──────────┘       └────────────┘
 
 ┌─────────────────────────────────────────────────────┐
-│                  pmll-memory-mcp v1.0.1              │
+│                  rwml-memory-mcp v1.0.1              │
 │                                                     │
 │  ┌──────────── Short-term (5 tools) ──────────┐    │
 │  │ index.ts → peekContext() → kv-store.ts      │    │
@@ -809,7 +809,7 @@ Skills summary: [`SKILL.md`](./SKILL.md) · full invoke docs: [pmll/SKILL.md](ht
 └─────────────────────────────────────────────────────┘
         │                    │
         ▼                    ▼
-  PMLL.c / PMLL.h      Q_promise_lib/
+  RWML.c / RWML.h      Q_promise_lib/
   (memory_silo_t)       (qpromise_* / libqpromise.so)
 ```
 
@@ -819,13 +819,13 @@ Skills summary: [`SKILL.md`](./SKILL.md) · full invoke docs: [pmll/SKILL.md](ht
 |-------------------------|------------------------------------------------------------------|
 | `Ppm.c`                 | C-core CLI v0.0.3-dev — integrated single-file build (~500 LOC)  |
 | `Pypm.c`                | PyPM 0.3.x front-door dispatcher; delegates to module sources    |
-| `PMLL.c` / `PMLL.h`     | Associative/semantic silo, peek/peek_semantic, SAT bridge, init_pml=-1                |
+| `RWML.c` / `RWML.h`     | Associative/semantic silo, peek/peek_semantic, SAT bridge, init_rwml=-1                |
 | `SAT.c` / `SAT.h`       | Standalone Boolean SAT solver (CDCL with first-UIP learning, optional DRUP proofs; tested by `tests/test_sat_c.py`). Not wired into dependency resolution yet (road-mapped). `SAT.py` / `SAT.pyx`: the same algorithm in Python and Cython; see `docs/SAT_SOLVERS.md` |
 | `Q_promise_lib/`        | Promise/continuation library (`qpromise_*`, `libqpromise.so`; single-threaded drain)  |
 | `skill.ts` / `SKILL.md` | Off-chain CodeworkPayload + Stellar skills entry                 |
-| `pmll-anchor/`          | Soroban commitment contract (source on pmll; may be absent here)                |
-| `lattice/`              | On pmll only — playable Stellar skills graph / ARC-AGI-3 play test              |
-| `mcp/`                  | TypeScript PMLL Memory MCP server (15 tools)                     |
+| `rwml-anchor/`          | Soroban commitment contract (source on rwml; may be absent here)                |
+| `lattice/`              | On rwml only — playable Stellar skills graph / ARC-AGI-3 play test              |
+| `mcp/`                  | TypeScript RWML Memory MCP server (15 tools)                     |
 | `mcp/src/memory-graph.ts` | Long-term memory graph adapted from [Context+](https://github.com/ForLoopCodes/contextplus) |
 | `mcp/src/solution-engine.ts` | Solution engine bridging short-term KV + long-term graph    |
 | `mcp/src/embeddings.ts`  | Stable hashing embeddings and cosine similarity for semantic search (TF-IDF class kept as legacy) |
@@ -838,9 +838,9 @@ Skills summary: [`SKILL.md`](./SKILL.md) · full invoke docs: [pmll/SKILL.md](ht
 ## 📝 Release Notes
 ### Post-merge (2026-08) — semantic silo + Q-promise
 
-- PMLL C core: associative/semantic silo (`slots` + embeddings), `peek` + `peek_semantic`, SAT bridge, `init_pml` assignments start at `-1` (undecided).
+- RWML C core: associative/semantic silo (`slots` + embeddings), `peek` + `peek_semantic`, SAT bridge, `init_rwml` assignments start at `-1` (undecided).
 - Q-promise evolved to `qpromise_*` + `libqpromise.so`; prototype `QMemNode` / `q_mem_*` API removed.
-- Stellar skills / `skill.ts` aligned for off-chain `CodeworkPayload` hashing into existing `pmll-anchor` (ABI unchanged).
+- Stellar skills / `skill.ts` aligned for off-chain `CodeworkPayload` hashing into existing `rwml-anchor` (ABI unchanged).
 - MCP servers prefer `MCPServer` with `FastMCP` fallback; Q-promise MCP demos load `libqpromise.so`.
 
 
@@ -883,13 +883,13 @@ Skills summary: [`SKILL.md`](./SKILL.md) · full invoke docs: [pmll/SKILL.md](ht
 
 ---
 
-### pmll-memory-mcp 1.0.1
+### rwml-memory-mcp 1.0.1
 
 - **Version bump** — bumped from 1.0.0 to 1.0.1 to fix PyPI publishing (1.0.0 already existed on PyPI).
 - **Updated project descriptions** — PyPI and npm package descriptions now include "in Claude Sonnet/Opus agent tasks" to match the mcp/README.md tagline.
-- **README refresh** — PPM README.md MCP section updated with full tool reference, `peek()` pattern with TypeScript example, VS Code MCP configuration, and companion servers table from mcp/README.md.
+- **README refresh** — PRM README.md MCP section updated with full tool reference, `peek()` pattern with TypeScript example, VS Code MCP configuration, and companion servers table from mcp/README.md.
 
-### pmll-memory-mcp 1.0.0
+### rwml-memory-mcp 1.0.0
 
 - **Context+ integration** — 6 long-term memory graph tools adapted from
   [Context+](https://github.com/ForLoopCodes/contextplus) by
@@ -906,11 +906,11 @@ Skills summary: [`SKILL.md`](./SKILL.md) · full invoke docs: [pmll/SKILL.md](ht
 - Auto-similarity linking (cosine ≥ 0.72) on bulk context additions.
 - Unified context resolution path: short-term → long-term → miss.
 
-### pmll-memory-mcp 0.2.0
+### rwml-memory-mcp 0.2.0
 
 - Initial MCP Registry submission.
 - Five tools: `init`, `peek`, `set`, `resolve`, `flush`.
-- TypeScript KV store mirroring `PMLL.c::memory_silo_t`.
+- TypeScript KV store mirroring `RWML.c::memory_silo_t`.
 - Q-promise registry (historical); current C API is `qpromise_*` / `libqpromise.so`.
 - Docker multi-stage image with persistent volume support.
 - Companion Unstoppable Domains MCP server included in `mcp/unstoppable-domains/`.
@@ -943,9 +943,9 @@ Initial proof-of-concept — single-file CLI with `doctor`, `sandbox`, `plugin`,
 ## 🤝 Contributing & Sponsors
 
 Pull requests are welcome!  Open issues and PRs at  
-**<https://github.com/drQedwards/PPM/issues>**
+**<https://github.com/drQedwards/PRM/issues>**
 
-If you find PPM or `pmll-memory-mcp` useful, please consider supporting development:
+If you find PRM or `rwml-memory-mcp` useful, please consider supporting development:
 
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-DrQedwards-ea4aaa?logo=github-sponsors&style=for-the-badge)](https://github.com/sponsors/DrQedwards)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-drqedwards-FFDD00?logo=buy-me-a-coffee&style=for-the-badge)](https://buymeacoffee.com/drqedwards)
@@ -953,4 +953,4 @@ If you find PPM or `pmll-memory-mcp` useful, please consider supporting developm
 
 ---
 
-*Built by **Dr. Q Josef Kurk Edwards** — making Python packaging fast, deterministic, and hackable, with a shared PMLL memory stack.*
+*Built by **Dr. Q Josef Kurk Edwards** — making Python packaging fast, deterministic, and hackable, with a shared RWML memory stack.*

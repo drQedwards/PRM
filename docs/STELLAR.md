@@ -1,6 +1,6 @@
-# Stellar commitments (`pmll-anchor`)
+# Stellar commitments (`rwml-anchor`)
 
-Memory payloads in PPM / PMLL stay **off-chain**. Optional 32-byte SHA-256 commitments are live on Stellar via [`drQedwards/pmll`](https://github.com/drQedwards/pmll).
+Memory payloads in PRM / PMLL stay **off-chain**. Optional 32-byte SHA-256 commitments are live on Stellar via [`drQedwards/rwml`](https://github.com/drQedwards/rwml).
 
 | Network | Contract ID | Explorer |
 |---------|-------------|---------|
@@ -15,4 +15,4 @@ Memory payloads in PPM / PMLL stay **off-chain**. Optional 32-byte SHA-256 commi
 | Mainnet init | [`ecf3a637…`](https://stellar.expert/explorer/public/tx/ecf3a637077d998febeac9ed5edd1a12582b5fc38db855633f2b48d40a5ba7a5) |
 | First mainnet store | [`a64481fe…`](https://stellar.expert/explorer/public/tx/a64481feb3aaf8d4ee1a383dfb3b1633b23df5a38d1b61d7c07f9e672f144bbf) |
 
-Invoke docs and contract API: [pmll/SKILL.md](https://github.com/drQedwards/pmll/blob/main/SKILL.md)
+Invoke docs and contract API: [rwml/SKILL.md](https://github.com/drQedwards/rwml/blob/main/SKILL.md)

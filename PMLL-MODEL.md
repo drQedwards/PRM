@@ -61,7 +61,7 @@ The MCP boundary is useful outside Stellar and does not require the model to sha
 
 **Outside Stellar:** use the C/Python interfaces or an MCP server as a conventional off-chain memory component. No wallet, network, token, or smart contract is needed. A configured local/server-side store controls scope and persistence.
 
-**Inside Stellar:** the same working memory and agent loop remain off-chain. If desired, a typed off-chain `CodeworkPayload` can be serialized and hashed to a 32-byte digest, then the digest can be submitted as a commitment to the existing Soroban `pmll-anchor` contract. The anchor's documented ABI is `init` / `store` / `get` / `bump`. The contract records or returns a commitment; it does **not** store the natural-language memory, provide semantic search, or replace the silo/MCP server. The payload must remain available off-chain if it is to be read again. A digest can support integrity/anchoring checks when compared with a candidate payload, but does not establish that the payload is true, keep it available, or make it private.
+**Inside Stellar:** the same working memory and agent loop remain off-chain. If desired, a typed off-chain `CodeworkPayload` can be serialized and hashed to a 32-byte digest, then the digest can be submitted as a commitment to the existing Soroban `rwml-anchor` contract. The anchor's documented ABI is `init` / `store` / `get` / `bump`. The contract records or returns a commitment; it does **not** store the natural-language memory, provide semantic search, or replace the silo/MCP server. The payload must remain available off-chain if it is to be read again. A digest can support integrity/anchoring checks when compared with a candidate payload, but does not establish that the payload is true, keep it available, or make it private.
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ flowchart LR
     end
     subgraph Chain[Optional Stellar anchoring]
       S2 -. selected payload stays off-chain .-> P3[Serialize payload and hash]
-      P3 --> C3[Soroban pmll-anchor: commitment only]
+      P3 --> C3[Soroban rwml-anchor: commitment only]
     end
 ```
 
@@ -86,7 +86,7 @@ flowchart LR
 - **Q-promise:** optional temporal/control-flow layer for pending work and continuations. It can reference a memory key and commit a result back; it does not replace the silo.
 - **MCP / Context+ graph:** integration layers that expose tools and, when configured, add longer-term graph memory. These are distinct from the minimal C silo.
 - **SAT bridge/refinement:** a separate Boolean clause/assignment facility. It is not an LLM, not a general-purpose memory index, and not proof that arbitrary text has been reasoned about.
-- **Stellar `pmll-anchor`:** optional on-chain commitment surface, not memory storage or retrieval.
+- **Stellar `rwml-anchor`:** optional on-chain commitment surface, not memory storage or retrieval.
 
 ## Practical caveats
 

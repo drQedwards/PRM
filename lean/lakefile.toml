@@ -1,4 +1,4 @@
-name = "pmll"
+name = "rwml"
 version = "0.1.0"
 defaultTargets = ["PMLL"]
 

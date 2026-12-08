@@ -11,7 +11,7 @@
 
 SAT and 3-SAT are NP-complete. Nothing here places them in P or says anything about P versus NP.
 
-SAT.c is a standalone library and example program. It is not wired into PPM's dependency resolution.
+SAT.c is a standalone library and example program. It is not wired into PRM's dependency resolution.
 
 ## SAT.py, SAT.pyx and SAT.c
 
@@ -19,7 +19,7 @@ SAT.c is a standalone library and example program. It is not wired into PPM's de
 - **Answers are checked.** A SAT answer carries a value for every variable. All three solvers check it against the input clauses before returning it.
 - **Limits.** Learned clauses are never deleted. Branching picks the most active unassigned variable by a linear scan. There is no preprocessing. Only SAT.c writes proofs. `max_conflicts` (default 10000 in SAT.py, 100000 in SAT.pyx; in SAT.c 0 means no limit, which is the default, and `sat_minisat_config()` uses 100000) turns a long search into `TIMEOUT` (`SAT_ERROR_TIMEOUT` in C).
 - **SAT.py API.** `CNF`, `SATSolver(cnf, config).solve() -> (SATResult, model)` and `solve_sat` keep their signatures. Learned clauses stay in the solver (`SATSolver.learned_clauses()`); `cnf.clauses` is not modified. NumPy is only imported by the `Visualizer` helpers.
-- **SAT.pyx API.** `CythonSATSolver(num_vars)` with `add_clause`, `solve() -> (code, model)`, `validate`, `get_stats`, `generate_ppm`, plus the `PySATSolver` wrapper. The result codes `SAT`, `UNSAT`, `UNKNOWN` and `TIMEOUT` are module-level ints. The configuration fields are writable attributes, so `PySATSolver(config=...)` works. It needs no C++ compiler and no NumPy.
+- **SAT.pyx API.** `CythonSATSolver(num_vars)` with `add_clause`, `solve() -> (code, model)`, `validate`, `get_stats`, `generate_prm`, plus the `PySATSolver` wrapper. The result codes `SAT`, `UNSAT`, `UNKNOWN` and `TIMEOUT` are module-level ints. The configuration fields are writable attributes, so `PySATSolver(config=...)` works. It needs no C++ compiler and no NumPy.
 - **SAT.c API.** Everything `SAT.h` declared before keeps its signature, and the functions that were declared but missing are now implemented (`cnf_copy`, `cnf_simplify`, `cnf_parse_string`, `cnf_write_dimacs`, `sat_solve_with_assumptions`, `dpll_with_learning`, `analyze_conflict`, `restart`, `validate_solution`, `generate_implication_graph`, and the rest). `SAT.h` gained one field at the end of `SATSolver` (`internal`, the solver's private state) and one function, `sat_set_proof_output(solver, FILE*)`, which writes each learned clause and, on UNSAT, the empty clause in DRUP format (in DPLL mode it writes, at each conflict, the clause that negates the open decisions). `cnf_add_clause` still rejects an empty clause and now also rejects literals outside `1..num_vars`; `cnf_add_clause_array` and `cnf_parse_dimacs` accept the empty clause. `sat_default_config()` now enables clause learning and has no conflict limit, so `sat_solve` always decides. `sat_glucose_config()` is the same algorithm with different parameters, not Glucose. `pure_literal_elimination` is a helper that `sat_solve` does not call, because a pure literal is not implied by the formula. The DIMACS parser reads clauses that span lines, comment lines and the SATLIB `%` end marker, and rejects out-of-range literals. Compile with `-DSAT_NO_MAIN` to leave out the example `main`.
 
 ## Building SAT.pyx
@@ -32,7 +32,7 @@ mkdir -p build/sat_pyx && cp SAT.pyx build/sat_pyx/
 (cd build/sat_pyx && cythonize -i -3 SAT.pyx)
 ```
 
-`tests/test_sat_pyx.py` does the same in a temporary directory. When Cython, setuptools, the Python headers or a C compiler are missing, it skips. The "Resolve & Lock (SAT) + Doctor (explain)" job in `.github/workflows/ppm-ci.yml` installs Cython and setuptools, so it builds and runs this test. The other workflows that run pytest do not install Cython and skip it.
+`tests/test_sat_pyx.py` does the same in a temporary directory. When Cython, setuptools, the Python headers or a C compiler are missing, it skips. The "Resolve & Lock (SAT) + Doctor (explain)" job in `.github/workflows/prm-ci.yml` installs Cython and setuptools, so it builds and runs this test. The other workflows that run pytest do not install Cython and skip it.
 
 ## Building and testing SAT.c
 
