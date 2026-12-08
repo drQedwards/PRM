@@ -185,8 +185,8 @@ class TestRealProjectMcpMetadata:
         pkg_path = os.path.join(REPO_ROOT, "package.json")
         repo_url = _read_json_field(pkg_path, "repository", "url")
         assert repo_url is not None, "package.json must have 'repository.url'"
-        assert "drQedwards/PPM" in repo_url, \
-            f"repository.url should reference drQedwards/PPM, got: {repo_url}"
+        assert "drQedwards/PRM" in repo_url, \
+            f"repository.url should reference drQedwards/PRM, got: {repo_url}"
 
     def test_mcp_manifest_has_mcp_name(self):
         manifest_path = os.path.join(REPO_ROOT, "mcp", "mcp_manifest.json")

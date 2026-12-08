@@ -16,7 +16,7 @@ keywords = ["python", "prm", "package-management"]
 
 dependencies = [
     "mcp>=2,<3",
-    "rwml-memory-mcp>=0.1.0; python_version >= '3.11'",
+    "pmll-memory-mcp>=0.1.0; python_version >= '3.11'",
 ]
 
 [project.optional-dependencies]
