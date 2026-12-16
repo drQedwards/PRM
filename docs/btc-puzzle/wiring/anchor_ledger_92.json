@@ -1,0 +1,9 @@
+{
+ "id": "0x3da355d1e80eafcd79e83710288ffd4795f0599c68035fe093f7abba38f61e74",
+ "digest": "0x626af93e9dade95383f15ce5c8d092475c4ff1e2e52d51be8e12ab7912f2b941",
+ "tx": "0xc79c9af50da4824eaf14fb30ad2038fbc7728402189a2d7abf2188be584d588e",
+ "block": 12348658,
+ "status": 1,
+ "readback": "0x626af93e9dade95383f15ce5c8d092475c4ff1e2e52d51be8e12ab7912f2b941",
+ "match": true
+}
