@@ -55,6 +55,29 @@ class PMMemoryStore:
                 return True, slot.value, slot.index
             return False, None, None
 
+    def read_slot(
+        self,
+        *,
+        key: Optional[str] = None,
+        index: Optional[int] = None,
+    ) -> Optional[Tuple[str, str, int]]:
+        """Read a resolved slot by key or slot index and mark it as accessed."""
+        if (key is None) == (index is None):
+            raise ValueError("Provide exactly one of key or index")
+
+        with self._lock:
+            if key is not None:
+                slot = self._slots.get(key)
+            else:
+                slot = next(
+                    (candidate for candidate in self._slots.values() if candidate.index == index),
+                    None,
+                )
+            if slot is None or not slot.resolved:
+                return None
+            self._touch(slot)
+            return slot.key, slot.value, slot.index
+
     def set(self, key: str, value: str) -> int:
         """Store key/value. New keys at capacity evict the LRU entry."""
         with self._lock:

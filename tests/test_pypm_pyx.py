@@ -50,6 +50,30 @@ def test_silo_roundtrip(pypm):
     assert s.peek("k") == ("updated", i) and s.slot_count == 2
 
 
+def test_serve_working_memory_by_key_or_index(pypm):
+    s = pypm.Silo(4)
+    index = s.set("active-task", "inspect routing")
+
+    expected = {
+        "status": "loaded",
+        "working_memory": {
+            "key": "active-task",
+            "content": "inspect routing",
+            "slot_index": index,
+        },
+    }
+    assert s.serve_working_memory(key="active-task") == expected
+    assert s.serve_working_memory(index=index) == expected
+    assert s.serve_working_memory(key="missing") == {
+        "status": "miss",
+        "working_memory": None,
+    }
+    with pytest.raises(ValueError, match="exactly one"):
+        s.serve_working_memory()
+    with pytest.raises(ValueError, match="exactly one"):
+        s.serve_working_memory(key="active-task", index=index)
+
+
 def test_silo_full_and_bad_index(pypm):
     s = pypm.Silo(1)
     s.set("a", "x")
