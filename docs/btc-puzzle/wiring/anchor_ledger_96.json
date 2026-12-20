@@ -1,0 +1,9 @@
+{
+ "id": "0x00705ec23974841a9e4aa86017afe34fe7618b455339f858b9975a97e96226b3",
+ "digest": "0xce15c4e9ce1696eef746bcfb2f74b8589bf56abc1435d74ca757dca772cbbc47",
+ "tx": "0x0ab52d4b412b5b9d2ea85c49249ed45f5b3b276739aa88d591e01b9321796825",
+ "block": 12375357,
+ "status": 1,
+ "readback": "0xce15c4e9ce1696eef746bcfb2f74b8589bf56abc1435d74ca757dca772cbbc47",
+ "match": true
+}

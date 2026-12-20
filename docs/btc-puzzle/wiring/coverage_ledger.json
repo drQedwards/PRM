@@ -947,7 +947,17 @@
    "run_seconds": 13740,
    "overlap_backoff": 0.01,
    "closed_at": "2026-12-16T16:17:59-05:00"
+  },
+  {
+   "from": "0x77270a2eeffcdc6bfc",
+   "to": "0x77270a3110f60fdb6d",
+   "keys": 2340643106673,
+   "found": false,
+   "run_total_keys": 2726798786560,
+   "run_seconds": 103710,
+   "overlap_backoff": 0.01,
+   "closed_at": "2026-12-20T04:25:03-05:00"
   }
  ],
- "sha256": "c3c12c1cd320a83c42b16ebaeb6729a2ef959488eb03f72d53af0204fa3e89cb"
+ "sha256": "ce15c4e9ce1696eef746bcfb2f74b8589bf56abc1435d74ca757dca772cbbc47"
 }
