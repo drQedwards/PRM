@@ -1,0 +1,10 @@
+{
+ "id": "0x1dccc8b0ecc30f0cb988d563332793f3d76c0f63e1fd234408a652a2471f8181",
+ "digest": "0x29320318f9345c6372fe4e636c702d518c364e8f89ba7171b1546fabb6ce2a04",
+ "tx": "0x79805b0d144c35a6f49f9a1d9b9914b287b8a5072823f8fb4d4b76dd3ae23ad8",
+ "block": 12379818,
+ "status": 1,
+ "readback": "0x29320318f9345c6372fe4e636c702d518c364e8f89ba7171b1546fabb6ce2a04",
+ "match": true,
+ "note": "initial readback right after inclusion returned zero (RPC lag); re-read 3x and matched digest"
+}
