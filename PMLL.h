@@ -65,6 +65,15 @@ int peek(memory_silo_t *silo, const char *key, int index,
          const char **out_value, int *out_index);
 
 /*
+ * Serve one resolved slot as working-memory context. Exactly one selector is
+ * required: a non-NULL key or a non-negative index. Returns 1 on hit, 0 on
+ * miss, and -1 for invalid arguments. Returned strings remain silo-owned.
+ */
+int silo_serve_working_memory(memory_silo_t *silo, const char *key, int index,
+                              const char **out_key, const char **out_content,
+                              int *out_index);
+
+/*
  * peek_semantic — cosine similarity over embeddings.
  * On hit (best score >= min_sim), fills out_* like peek and returns 1.
  */

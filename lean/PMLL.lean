@@ -198,6 +198,17 @@ structure Silo where
   slots : Array Slot
   deriving Repr
 
+inductive SlotSelector where
+  | key (value : String)
+  | index (value : Nat)
+  deriving Repr, DecidableEq
+
+structure WorkingMemory where
+  key : Option String
+  content : String
+  slotIndex : Nat
+  deriving Repr, DecidableEq
+
 def Silo.empty (capacity : Nat) : Silo where
   tree := Array.replicate (capacity * 2) 0
   slots := Array.replicate capacity default
@@ -224,6 +235,40 @@ def recordModel (c : Cert) : Silo :=
 def peek (s : Silo) (key : String) : Option String :=
   s.slots.findSome? fun slot =>
     if slot.resolved && slot.key == some key then slot.content else none
+
+def SlotSelector.matches (selector : SlotSelector) (slot : Slot) (index : Nat) : Bool :=
+  match selector with
+  | .key key => slot.key == some key
+  | .index selectedIndex => selectedIndex == index
+
+/-- Serve a resolved silo slot as working-memory context, selected by key or slot index. -/
+def Silo.serveWorkingMemory (s : Silo) (selector : SlotSelector) : Option WorkingMemory :=
+  let rec search (slots : List Slot) (index : Nat) : Option WorkingMemory :=
+    match slots with
+    | [] => none
+    | slot :: rest =>
+      if slot.resolved && selector.matches slot index then
+        slot.content.map fun content =>
+          { key := slot.key, content := content, slotIndex := index }
+      else
+        search rest (index + 1)
+  search s.slots.toList 0
+
+example :
+    Silo.serveWorkingMemory (Silo.record (Silo.empty 1) 0 "task" "inspect routing")
+      (.key "task") =
+    some { key := some "task", content := "inspect routing", slotIndex := 0 } := by
+  decide
+
+example :
+    Silo.serveWorkingMemory (Silo.record (Silo.empty 1) 0 "task" "inspect routing")
+      (.index 0) =
+    some { key := some "task", content := "inspect routing", slotIndex := 0 } := by
+  decide
+
+example :
+    Silo.serveWorkingMemory (Silo.empty 1) (.index 0) = none := by
+  decide
 
 /- Pigeonhole, the instance the loop does not put in P. -/
 

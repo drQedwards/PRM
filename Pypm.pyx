@@ -4,8 +4,9 @@
 # distutils: define_macros = PMLL_NO_MAIN=1
 """Cython binding for the PMLL core in PMLL.c / PMLL.h.
 
-* ``Silo``: memory_silo_t, with silo_set, exact peek (key or index), peek_semantic,
-  the integer tree written by update_silo, and slot introspection.
+* ``Silo``: memory_silo_t, with silo_set, exact peek (key or index),
+  serve_working_memory, peek_semantic, the integer tree written by update_silo,
+  and slot introspection.
 * ``embed_text`` / ``cosine_similarity``: the silo's feature-hashing embedding.
 * ``solve_sat``: runs PMLL's ``pml_logic_loop`` refine loop on a CNF formula and
   returns the assignment it reaches. The loop is a bounded heuristic, not a
@@ -53,6 +54,8 @@ cdef extern from "PMLL.h":
     void free_silo(memory_silo_t *silo)
     int silo_set(memory_silo_t *silo, int index, const char *key, const char *content)
     int peek(memory_silo_t *silo, const char *key, int index, const char **out_value, int *out_index)
+    int silo_serve_working_memory(memory_silo_t *silo, const char *key, int index,
+                                  const char **out_key, const char **out_content, int *out_index)
     int peek_semantic(memory_silo_t *silo, const char *query, float min_sim,
                       const char **out_value, int *out_index, float *out_sim)
     void silo_embed_text(const char *text, float *out, int dim)
@@ -110,6 +113,37 @@ cdef class Silo:
         if peek(self._ptr, _cs(bk), index, &out, &idx):
             return (_s(out) or "", idx)
         return None
+
+    def serve_working_memory(self, key=None, index=None):
+        """Return a selected slot in a context-ready working_memory envelope."""
+        cdef bytes bk
+        cdef const char *out_key = NULL
+        cdef const char *out_content = NULL
+        cdef int idx = -1
+        cdef int status
+
+        if (key is None) == (index is None):
+            raise ValueError("Provide exactly one of key or index")
+        if index is not None and (not isinstance(index, int) or index < 0):
+            raise ValueError("index must be a non-negative integer")
+
+        bk = None if key is None else key.encode("utf-8")
+        status = silo_serve_working_memory(
+            self._ptr, _cs(bk), -1 if index is None else index,
+            &out_key, &out_content, &idx
+        )
+        if status < 0:
+            raise ValueError("Invalid working-memory slot selector")
+        if status == 0:
+            return {"status": "miss", "working_memory": None}
+        return {
+            "status": "loaded",
+            "working_memory": {
+                "key": _s(out_key),
+                "content": _s(out_content) or "",
+                "slot_index": idx,
+            },
+        }
 
     def peek_semantic(self, str query, float min_sim=0.5):
         """Best cosine match at or above min_sim: (content, index, similarity) or None."""

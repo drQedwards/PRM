@@ -29,6 +29,7 @@ from .memory_graph import (
     reload_session_from_db,
 )
 from .solution_engine import resolve_context, promote_to_long_term, get_memory_status
+from .working_memory import serve_working_memory
 
 __all__ = [
     "PMMemoryStore",
@@ -55,4 +56,5 @@ __all__ = [
     "find_node_by_label",
     "promote_to_long_term",
     "get_memory_status",
+    "serve_working_memory",
 ]

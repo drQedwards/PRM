@@ -254,6 +254,27 @@ int peek(memory_silo_t *silo, const char *key, int index,
     return 0;
 }
 
+int silo_serve_working_memory(memory_silo_t *silo, const char *key, int index,
+                              const char **out_key, const char **out_content,
+                              int *out_index)
+{
+    const char *content = NULL;
+    int slot_index = -1;
+
+    if (out_key) *out_key = NULL;
+    if (out_content) *out_content = NULL;
+    if (out_index) *out_index = -1;
+    if (!silo || ((key != NULL) == (index >= 0))) return -1;
+
+    if (!peek(silo, key, index, &content, &slot_index))
+        return 0;
+
+    if (out_key) *out_key = silo->slots[slot_index].key;
+    if (out_content) *out_content = content;
+    if (out_index) *out_index = slot_index;
+    return 1;
+}
+
 int peek_semantic(memory_silo_t *silo, const char *query, float min_sim,
                   const char **out_value, int *out_index, float *out_sim)
 {
