@@ -21,7 +21,6 @@ Long-term (Memory Graph, Context+ solution engine):
 Solution Engine:
   resolve_context       — Unified short+long term lookup.
   promote_to_long_term  — Promote KV entries to graph.
-  serve_working_memory  — Serve a KV slot as working-memory context.
   memory_status         — Unified memory view.
 
 Usage:
@@ -60,7 +59,6 @@ from .solution_engine import (
     promote_to_long_term,
     get_memory_status,
 )
-from .working_memory import serve_working_memory as load_working_memory
 
 # ---------------------------------------------------------------------------
 # MCP server instance
@@ -75,8 +73,7 @@ mcp = _MCPServer(
         "Long-term tools: `upsert_memory_node`, `create_relation`, "
         "`search_memory_graph`, `prune_stale_links`, `add_interlinked_context`, "
         "`retrieve_with_traversal`. "
-        "Solution engine: `resolve_context`, `promote_to_long_term`, "
-        "`serve_working_memory`, `memory_status`."
+        "Solution engine: `resolve_context`, `promote_to_long_term`, `memory_status`."
     ),
 )
 
@@ -502,25 +499,6 @@ def promote_memory_to_long_term(
         ``{"promoted": True, "node_id": str}``
     """
     return promote_to_long_term(session_id, key, value, node_type)  # type: ignore[arg-type]
-
-
-# ---------------------------------------------------------------------------
-# Tool: serve_working_memory
-# ---------------------------------------------------------------------------
-@mcp.tool()
-def serve_working_memory(
-    session_id: str,
-    key: Optional[str] = None,
-    index: Optional[int] = None,
-) -> Dict[str, Any]:
-    """Serve one resolved KV slot as working-memory context.
-
-    Select the slot by exactly one of its key or numeric slot index. The
-    returned ``working_memory.content`` is the payload for the caller's
-    current context; this does not create a second persistent memory store.
-    """
-    store = get_store(session_id)
-    return load_working_memory(store, key=key, index=index)
 
 
 # ---------------------------------------------------------------------------

@@ -23,7 +23,6 @@ from pmll_memory_mcp.server import (
     set,
     resolve,
     flush,
-    serve_working_memory,
     _promise_registry,
     _active_sessions,
 )
@@ -104,15 +103,6 @@ class TestSetAndPeek:
         r2 = set(session_id="sb", key="k2", value="v2")
         assert r1["index"] == 0
         assert r2["index"] == 1
-
-    def test_serve_working_memory_by_slot_index(self):
-        init(session_id="swm")
-        set(session_id="swm", key="task", value="inspect routing")
-
-        result = serve_working_memory(session_id="swm", index=0)
-
-        assert result["status"] == "loaded"
-        assert result["working_memory"]["content"] == "inspect routing"
 
 
 # ---------------------------------------------------------------------------

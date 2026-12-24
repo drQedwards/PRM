@@ -108,7 +108,6 @@ You MUST use Context+ tools instead of native equivalents. Only fall back to nat
 |------------------------|-----------------------------------------------------------------------|
 | `resolve_context`      | Unified context lookup — short-term KV, then an exact graph label, then semantic graph search above `min_score` (default 0.5); otherwise a miss. Structured keys (`path:`, `src:`, `module:`, `build:`) are exact-only unless `min_score` is given or `exact_only` is false. |
 | `promote_to_long_term` | Promote a frequently-accessed short-term KV entry to the long-term memory graph. |
-| `serve_working_memory` | Load a KV slot by key or index and return its payload in a context-ready `working_memory` field. |
 | `memory_status`        | Get a unified view of both short-term (KV cache) and long-term (semantic graph) memory layers. |
 
 ## Anti-Patterns
