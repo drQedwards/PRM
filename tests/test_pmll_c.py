@@ -126,3 +126,21 @@ def test_matches_brute_force(driver):
             n_sat += 1
             assert -1 not in a and _satisfies(n, clauses, a), (n, clauses, a)
     assert 0 < n_sat < len(instances)
+
+
+def test_silo_serve_working_memory_api(tmp_path):
+    cc = _compiler()
+    if cc is None:
+        pytest.skip("no C compiler")
+    exe = tmp_path / "working_memory_c_driver"
+    cmd = [
+        cc, "-std=c99", "-O2", "-Wall", "-DPMLL_NO_MAIN",
+        "-I", str(ROOT), str(ROOT / "PMLL.c"),
+        str(ROOT / "tests" / "working_memory_c_driver.c"),
+        "-o", str(exe), "-lm",
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+
+    result = subprocess.run([str(exe)], capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
