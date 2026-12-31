@@ -1,0 +1,15 @@
+{
+  "v1_recall_at_1_proxy": 0.8333,
+  "v2_recall_at_1": 0.6667,
+  "v2_recall_at_3": 0.6667,
+  "v2_mrr": 0.5833,
+  "negative_queries": 4,
+  "v2_false_hit_rate": 0.0,
+  "secret_leaks": 0,
+  "stale_hits": 0,
+  "restart_survival": 1,
+  "latency_ms_median": 0.6079,
+  "latency_ms_p95": 0.8867,
+  "corpus_size": 6,
+  "query_count": 6
+}
